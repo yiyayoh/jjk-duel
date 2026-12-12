@@ -1545,7 +1545,13 @@ window.SUKUNA_ART=SUKUNA_ART;
 // Orthographic 3D character pass, kept independent from the combat canvas.
 const Studio=(()=>{
  const surface=document.createElement('canvas');
- const gl=surface.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+ let gl;
+ try {
+   gl=surface.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+ } catch(error) {
+   console.warn('3D context unavailable; using 2D.',error);
+   return null;
+ }
  if(!gl)return null;
  const TAU=2*Math.PI,Y=[0,1,0],Z=[0,0,1],X=[1,0,0],O=[0,0,0];
  const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k], mul=(a,k)=>a.map(v=>v*k);
@@ -1737,9 +1743,19 @@ const Studio=(()=>{
    gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
    live=true;
  }
+ function start3D(){
+   try { init(); return true; }
+   catch(error) {
+     live=false;
+     if(program)gl.deleteProgram(program);
+     program=null;
+     console.warn('3D initialization failed; using 2D.',error);
+     return false;
+   }
+ }
  surface.addEventListener('webglcontextlost',e=>{e.preventDefault();live=false;models.clear()});
- surface.addEventListener('webglcontextrestored',init);
- init();
+ surface.addEventListener('webglcontextrestored',start3D);
+ if(!start3D())return null;
  function create(who){
    const b=builder(),st=STY[who],look=wardrobe[who];
    if(who==='gojo')uniform(b,st,look);else if(who==='sukuna')sukunaRobe(b,st,look);else if(who==='sukunaH')sukunaHeianBody(b,st,look);else if(who==='yuta')yutaUniform(b,st,look);else if(who==='yujiM')moduloJacket(b,st,look);else if(who==='geto')getoRobe(b,st,look);else if(who==='toji')tojiBody(b,st,look);else sculpt(b,st,look);
@@ -1762,6 +1778,14 @@ const Studio=(()=>{
  function put(i,m){let offset=i*16;for(let j=0;j<4;j++){mats.set(m[j],offset);mats[offset+3]=j===3?1:0;offset+=4}}
  function render(who,J,o,viewer){
    if(!live||gl.isContextLost())return null;
+   try { return renderModel(who,J,o,viewer); }
+   catch(error) {
+     live=false;
+     console.warn('3D rendering failed; using 2D.',error);
+     return null;
+   }
+ }
+ function renderModel(who,J,o,viewer){
    const mesh=models.get(who)||create(who);
    const size=viewer?1000:(S<.68?456:680);
    if(surface.width!==size){surface.width=surface.height=size;gl.viewport(0,0,size,size)}
