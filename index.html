@@ -52,6 +52,8 @@
 @keyframes keyArtFloat{0%,100%{transform:scale(1.01) translateY(0)}50%{transform:scale(1.028) translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){#keyArtImg{animation:none}} 
 #keyArtImg.fullPortrait{object-fit:contain;object-position:center;background:linear-gradient(120deg,#222934,#101720);animation:none}
+#menu .pick.has-pick-portrait{background-image:linear-gradient(90deg,#13121bed 0%,#171322cc 45%,#17132240 77%,#17132214 100%),var(--pick-portrait);background-size:cover,62% auto;background-position:center,var(--pick-x,100%) var(--pick-focus,8%);background-repeat:no-repeat;text-shadow:0 1px 3px #000}
+#menu .pick.has-pick-portrait span{color:#ded8e5}
 #menu [data-char="higuruma"]{background-image:linear-gradient(90deg,#14131aee 0%,#17141bad 58%,#17141b22),var(--hgPortrait);background-size:cover,65% auto;background-position:center,right 26%;background-repeat:no-repeat;text-shadow:0 1px 3px #000}
 #resGojoWin{display:block;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #6fd3ff66;box-shadow:0 12px 32px #000000b3;margin:0 auto 10px}
 #resGojoWin[hidden]{display:none}
@@ -12403,6 +12405,17 @@ function syncOpp() {
   if (G.mode !== 'local' && G.opp === G.pick) G.opp = G.pick === 'sukuna' ? 'gojo' : 'sukuna';
   document.querySelectorAll('[data-opp]').forEach(x => { x.disabled = G.mode !== 'local' && x.dataset.opp === G.pick; x.setAttribute('aria-pressed', x.dataset.opp === G.opp); });
   syncMenuChoice();
+}
+// Reuse the existing embedded showcase art; leave unsupported cards unchanged.
+for(const [who,src,focus] of [
+  ['yuta', yutaImages.keyart, '8%'],
+]){
+  const card=document.querySelector('#menu .pick[data-char="'+who+'"]');
+  if(!card||!src)continue;
+  card.style.setProperty('--pick-portrait','url("'+src+'")');
+  card.style.setProperty('--pick-focus',focus);
+  if(who==='yuta')card.style.setProperty('--pick-x','125%');
+  card.classList.add('has-pick-portrait');
 }
 document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
   G.pick = b.dataset.char; syncOpp();saveMenuChoice();
