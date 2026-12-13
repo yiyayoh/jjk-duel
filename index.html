@@ -356,6 +356,20 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   #menu .pick{padding:6px 8px}
   #menu .pick b{font-size:20px}
 }
+/* In touch landscape the fighter grid fits above the scrollable options. */
+.wrap:has(>.arena.land:not(.max)[data-st=menu]){padding-block-start:0}
+.wrap:has(>.arena.land:not(.max)[data-st=menu])>header{display:none}
+.arena.land[data-st=menu] .stage{width:100%!important;height:100%;aspect-ratio:auto;touch-action:auto}
+.arena.land #menu h2{display:none}
+.arena.land #menu .menu-launch{padding:6px 66px 6px 10px;gap:4px}
+.arena.land #menu .menu-launch .row>span{display:none}
+.arena.land #menu .menu-options{padding:7px 10px;gap:8px}
+.arena.land #menu .menu-options>*{flex-shrink:0}
+.arena.land #menu .picks{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.arena.land #menu .pick{min-height:44px;justify-content:center;padding:4px 6px}
+.arena.land #menu .pick b{font-size:16px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.arena.land #menu .menu-launch .row button{padding:4px 7px;min-height:28px;font-size:12px}
+.arena.land #menu .menu-launch .row #start{padding:4px 12px;font-size:14px}
 </style>
 
 <main class="wrap">
