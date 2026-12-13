@@ -8,18 +8,18 @@
 
 ## 开发日志 · 2026-12-13 · 接手先读
 
-- 已重做五条悟、宿傩、乙骨忧太、虎杖 Modulo、夏油杰、生前甚尔、真人。下一位日车宽见（higuruma），本轮尚未开始。仓库 work/release 是发布副本，源码在本地 work/v65/source。旧目录只用于历史证据和 game-browser.mjs。先核对远端差异，别覆盖手机降级修复。
+- 已重做五条悟、宿傩、乙骨忧太、虎杖 Modulo、夏油杰、生前甚尔、真人、日车宽见（higuruma）。下一位待定。仓库 work/release 是发布副本，源码在本地 work/v65/source。旧目录只用于历史证据和 game-browser.mjs。先核对远端差异，别覆盖手机降级修复。
 - 真人常态与遍杀即灵体共两套模型。存活且血量降至 35% 时每局自动觉醒一次，持续 10 秒。模型室切换仅供预览。六张成稿为两张立绘、K 无为转变、U 多重魂·拨体、I 自闭圆顿裹、X 觉醒。L 改造人单独程序分镜，不能套用 U。脸部 U.mark 13。回归脚本在 work/v65 的 ma-art.ps1、ma-check.mjs、ma-mirror.mjs。
 - 新增美术规则优先于下文旧例。每张先查原作话数、动画集数和对应画面，附可核对的来源，区分原作和玩法改编。先定常服，再逐张做技能。给绘图会话直接提供对应参考图并说明各图用途，确认图片确实传入。不能访问原会话时明确说明，交付可转发指令。
 - 参考图优先。每张提示词只写一个镜头，简短说明保留什么、改什么。保留原作表情、动作、角度、光色和手绘线条。避免堆叠画风标签、负面词、坐标和固定三段式构图。按画面内容去重并匹配技能，逐张实测游戏裁切，展示实际截图。
-- 日车先查 base.html 的 higuruma 和 court，核查 K 巨大化、L 投掷、U 死刑判决后可用、I 诛伏赐死及剧情条件。先查原作再设计独立机制。未经新授权不发布日车。
+- 日车模型、技能演出与庭审分别在 higuruma.js、higuruma-fx.js、court.js，脸部标记 14。已接入立绘和 K/L/U/I 四张切镜。游戏改编加入格挡和打断取证、答辩、举证及复核。保留虎杖剧情两审和甚尔免疫。回归记录见 work/v65/hg-check-v2。触屏已模拟，真机待测。
 
 ## 一、当前版本与产物快照
 
 | 项目 | 路径 / 链接 | SHA-256 / 说明 |
 |---|---|---|
 | **v64 稳定基线（只读严禁改动）** | `work/v64/candidate/index.html`<br>`outputs/v64-play-flow-2026-11-08/index.html` | `5ce1e7eaaa8e8d9b4cd0d6fbf7e674a2f499087c1455f4e5beacb40c2c5c9fb4`（763 项回归证据：`work/v64/delivery-evidence.json`） |
-| **v65 当前发布版（已同步推送）** | `work/v65/candidate/index.html`<br>`work/v65/source/candidate/index.html`<br>仓库 `index.html` | `4ccbf29c40965d425d7d1228c36b88957c5f34a1afb9115c460aac33a1bc3f28`（真人重做，保留 3a80202 手机 WebGL 降级修复） |
+| **v65 当前发布版（已同步推送）** | `work/v65/candidate/index.html`<br>`work/v65/source/candidate/index.html`<br>仓库 `index.html` | `a5c049ba36568dbb4d820c628e30af1715202e2ec46932bdbeadebded78569aa`（日车重做，保留 3a80202 手机 WebGL 降级修复） |
 
 ---
 
