@@ -370,6 +370,14 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .arena.land #menu .pick b{font-size:16px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .arena.land #menu .menu-launch .row button{padding:4px 7px;min-height:28px;font-size:12px}
 .arena.land #menu .menu-launch .row #start{padding:4px 12px;font-size:14px}
+#menuSide{display:none}
+.arena.land #menuSide:not([hidden]){display:inline-block;border-color:#58718c;color:#badafa}
+.arena.land #menuSide[aria-pressed=true]{background:#233b56;border-color:#8ac5ff;color:white}
+.arena.land #menu .menu-options>.who{display:none}
+.arena.land #menu[data-side=opp] .menu-options>.picks,.arena.land #menu[data-side=opp] .menu-pick-note{display:none}
+.arena.land #menu[data-side=opp] .menu-options>.who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0}
+.arena.land #menu[data-side=opp] .who>span{display:none}
+.arena.land #menu[data-side=opp] .who button{min-height:44px;min-width:0;padding:4px 6px;font-size:16px;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
 </style>
 
 <main class="wrap">
@@ -393,7 +401,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
           <button type="button" data-mode="story" aria-pressed="false">闯关</button>
           <button type="button" data-mode="cull" aria-pressed="false">死灭回游</button>
         </div>
-        <div class="row"><button class="go" type="button" id="start">开始对决</button><button type="button" id="learnBtn">角色上手试炼</button><button type="button" id="modelOpen">看模型</button></div>
+        <div class="row"><button class="go" type="button" id="start">开始对决</button><button type="button" id="menuSide" aria-pressed="false">选对手</button><button type="button" id="learnBtn">角色上手试炼</button><button type="button" id="modelOpen">看模型</button></div>
         <p class="menu-summary" id="menuSummary"></p>
         <div class="cull-continue" id="cullContinueRow" hidden><button type="button" id="cullContinue">继续回游</button><p id="cullContinueNote"></p></div>
         </div>
@@ -12405,7 +12413,18 @@ function restoreMenuChoice() {
     if(IS_TOUCH&&G.mode==='local')G.mode='duel';
   } catch (_) {}
 }
+function setMenuSide(side) {
+  menu.dataset.side=side;
+  const control=$('menuSide');
+  control.setAttribute('aria-pressed',side==='opp');
+  control.textContent=side==='opp'?'选我方':'选对手';
+  menu.querySelector('.menu-options').scrollTop=0;
+}
+$('menuSide').addEventListener('click',()=>setMenuSide(menu.dataset.side==='opp'?'pick':'opp'));
 function syncMenuChoice() {
+  const hasOpponent=G.mode==='duel'||G.mode==='train'||G.mode==='local';
+  $('menuSide').hidden=!hasOpponent;
+  if(!hasOpponent&&menu.dataset.side==='opp')setMenuSide('pick');
   document.querySelectorAll('[data-char]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.char===G.pick));
   document.querySelectorAll('[data-diff]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.diff===G.diff));
   const modes={duel:'对战',train:'训练场',local:'本地双人',story:'闯关',cull:'死灭回游'};
@@ -13666,6 +13685,7 @@ if (IS_TOUCH) { document.documentElement.classList.add('touch'); const local = d
 function layout() {
   const W = window.innerWidth, H = window.innerHeight, portrait = H > W;
   const max = arena.classList.contains('max'), r90 = IS_TOUCH && max && portrait, land = IS_TOUCH && (!portrait || r90);
+  if (land !== arena.classList.contains('land')) setMenuSide('pick');
   arena.classList.toggle('r90', r90); arena.classList.toggle('land', land);
   const st = arena.style, stage = $('stage');
   if (r90) { st.left = W + 'px'; st.top = '0px'; st.width = H + 'px'; st.height = W + 'px'; }
