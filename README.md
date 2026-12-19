@@ -1,8 +1,8 @@
 # 咒术对决
 
-《咒术回战》同人格斗小游戏。单个 HTML 文件，用 Canvas 现场绘制，音效用 WebAudio 合成，没有使用任何官方图片、音乐或标志。
+《咒术回战》同人格斗小游戏。单个 HTML 文件，用 Canvas 现场绘制，音效用 WebAudio 合成，部分立绘和切镜参考漫画与动画画面重绘、上色。
 
-**在线游玩**：开启 GitHub Pages 后访问 `https://yiyayoh.github.io/jjk-duel/`
+**在线游玩**：[咒术对决 v65](https://yiyayoh.github.io/jjk-duel/)
 
 ## 玩法
 
@@ -21,4 +21,4 @@
 
 ## 开发进度与交接
 
-- 当前 v65 混合建模与角色机制升级进度、全 18 角色规划及开发红线详见 [HANDOVER.md](./HANDOVER.md)。
+- v65 已完成 18/18 角色升级，本次更新九十九由基、漏瑚和羂索。开发记录详见 [HANDOVER.md](./HANDOVER.md)。

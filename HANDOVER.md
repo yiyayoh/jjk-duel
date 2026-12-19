@@ -1,10 +1,18 @@
 # 《咒术对决》v65 开发进度与 Codex 接手交接文档
 
-> 最后更新：2026-12-18  
+> 最后更新：2026-12-19  
 > 线上地址：`https://yiyayoh.github.io/jjk-duel/`  
 > 本地研发根目录 D:\Codex\2026-12-12\https-github-com-yiyayoh-jjk-duel
 
 ---
+## 2026-12-19 · v65 全员升级完成（18 / 18）
+
+- 基于万发布版 0731392 和九十九由基 yuki-rc-03，整合 final-pair-lab-01 模型。以本节为准，下方按日期保留历史记录。
+- 最新本地源码在本次交付目录的 `work/domain/source/`，备份为 `outputs/v65-source-18-domain.zip`。进入源码目录运行 `node build.cjs`，产物为 `candidate/index.html`。旧研发目录和无 domain 后缀的包均早于本次领域上色。
+- 九十九保留 RC03 的五张图、伽楼罗与黑洞门槛。漏瑚的火礫虫和火山积热，6 秒内隕命中消耗至多三层。羂索可储存三枚咒灵加速蓄力。数值和被动为玩法改编。
+- 模型标记为九十九 26、羂索 27、漏瑚 28。新增 jogo.js、kenjaku.js 和 pair-fx.js。羂索的领域切镜与实战背景共用 assets/kenjaku/I.webp，保留原 U.webp。
+- 无头 Chrome 离线直开、18 人造型室模型像素、桌面双人、915×412 模拟触控、WebGL 2 和强制二维回退已检查。未做手机真机、全剧情或全员平衡测试。
+
 ## 2026-12-18 · 万（15 / 18）
 
 - 发布基线为 `29a4e3ac2af44a4d05706a16991090f7f23d85be`。本次 HTML 的 SHA-256 为 `4f6257de56850e054d0c0043b55cace8091f54772671a8c5a8efc72d6410b642`。
@@ -69,11 +77,11 @@
 | 项目 | 路径 / 链接 | SHA-256 / 说明 |
 |---|---|---|
 | **v64 稳定基线（只读严禁改动）** | `work/v64/candidate/index.html`<br>`outputs/v64-play-flow-2026-11-08/index.html` | `5ce1e7eaaa8e8d9b4cd0d6fbf7e674a2f499087c1455f4e5beacb40c2c5c9fb4`（763 项回归证据：`work/v64/delivery-evidence.json`） |
-| **v65 当前发布版（已同步推送）** | `work/v65/candidate/index.html`<br>`work/v65/source/candidate/index.html`<br>仓库 `index.html` | `27ae4c8cdda982b308b4e5916d2950bfa71387f23164b5ad8287da41a5fc169b`（18,076,577 字节，常规虎杖双表情、六张原画及战斗操作更新，保留手机二维降级） |
+| **v65 全员版（18 / 18）** | 仓库 `index.html` | `25e8dc07b18dea484855a48b478ff85661f2ae903eb8598bf8805e5481e974e5`（21,935,443 字节） |
 
 ---
 
-## 二、已完成角色选录（总进度 15 / 18）
+## 二、已完成角色选录（总进度 18 / 18）
 
 ### 1. 五条悟（`gojo` / `gojoS`）— 最高规格旗舰完全体已完成
 - **3D 三造型建模**：`work/v65/source/teacher.js` + `head.js`（`core.js` `U.mark = 4/5` 双行贴图，保留双行 UV 判定不破坏）：
@@ -115,7 +123,7 @@
 
 ---
 
-## 三、待升级角色规划表（3 / 18）
+## 三、本次完成升级的三名角色
 
 | # | key | 角色名 | U（大招） | I（领域 / 核心爆发） | 特殊形态 / 备注 |
 |---|---|---|---|---|---|
