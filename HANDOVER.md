@@ -1,10 +1,19 @@
 # 《咒术对决》v65 开发进度与 Codex 接手交接文档
 
-> 最后更新：2026-12-19  
+> 最后更新：2026-12-24  
 > 线上地址：`https://yiyayoh.github.io/jjk-duel/`  
-> 本地研发根目录 D:\Codex\2026-12-12\https-github-com-yiyayoh-jjk-duel
+> 当前研发目录 D:/Codex/2026-12-22/new-chat-2/work/polished
 
 ---
+## 2026-12-24 · v65 对战精修版
+
+本次基线为 84a84e9。最新源码位于 D:/Codex/2026-12-22/new-chat-2/work/polished，备份为同一工作区的 outputs/v65-duel-polish.zip。进入 polished 运行 node build.cjs，产物为 candidate/index.html。下方旧路径仅作历史参考。
+
+- 普攻保留原伤害。前两拳被挡后可按住防御停止追击，第三击被挡或落空时延长收招。更新黑闪判定、短领域与咏唱冷却、技能提示。
+- 调整非剧情对战中宿傩的选招、咒力管理与防御，改进部分角色的技能衔接。未改基础属性和招式伤害。
+- 本地验证覆盖 18 人、80 个技能键位、普通和困难按键模拟、双向对阵与桌面及模拟手机启动。未验证真机及全剧情。自动对战结果不能代表真人胜率。
+- index.html SHA-256 为 ad2f895fe1daa5e05b60489536b5ffd09f4abd5b5f576a41007bfbce2b8251b1。
+
 ## 2026-12-19 · v65 全员升级完成（18 / 18）
 
 - 基于万发布版 0731392 和九十九由基 yuki-rc-03，整合 final-pair-lab-01 模型。以本节为准，下方按日期保留历史记录。

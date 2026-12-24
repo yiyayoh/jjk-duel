@@ -11739,6 +11739,13 @@ function hit(att, def, dmg, o = {}) {
     if(src==='meteor'&&att.heat){dmg+=att.heat*2;att.heat=att.heatT=0;ringFx(def.x,GROUND,260,'#ffd170',.4,10)}
   }
   if(m===1&&att.who==='kenjaku'&&src==='imp')att.orbs=Math.min(3,(att.orbs||0)+1);
+  if(o.melee && att.act?.name==='atk' && ['atk','bf','soulTail'].includes(src)){
+    att.act.contact=m===1?'hit':'guard';
+    // Cover the next beat only if an actual block was made. A pause, grab or flank beats this.
+    if(m<1 && def.ai && att.act.i<2 && rand()<DIFF[G.diff].guard+.23+(att.fullStrings&&G.time-att.lastFinish<2.6?.22:0)){
+      def.guardT=Math.max(def.guardT,.32);
+    }
+  }
   dmg *= m;
   if (G.dual && !o.sure && dmg >= 15 && (def === G.dual.go || def === G.dual.su)) G.dual.heavy = def;   // 受重创，维持不住领域
   if (!o.sure) def.chain = G.time - def.lastHit < 1 ? (def.chain || 0) + 1 : 1;
@@ -11822,7 +11829,7 @@ const ACT = {
     if (a.t < .12) f.vx = f.face * 220;
     if (once(a, 'h', .1)) {
       // 黑闪：拳头命中前的一瞬间（0.055–0.1 秒）只按一次 J 才算抓住时机；乱按不算。魔虚罗是式神，游戏里不触发
-      const timed = !a.labReply && f.who !== 'mahoraga' && f.who !== 'toji' && (f.ai ? rand() < DIFF[G.diff].bf * (f.who === 'yuji' ? (f.zone > 0 ? 2.2 : 1.5) : 1) : (a.np === 1 && a.pt >= bfWin(f)));
+      const timed = !a.labReply && f.who !== 'mahoraga' && f.who !== 'toji' && (f.ai ? rand() < DIFF[G.diff].bf * (f.who === 'yuji' ? (f.zone > 0 ? 2.2 : 1.5) : 1) : (a.np === 1 && a.pt >= bfWin(f) && !a.mashed));
       practiceFlashBegin(f,a,timed);
       if ((f.who === 'yujiM' && a.i === 2) || timed) { if (f.who === 'yuta') { swordArc(f, a.i); } if (f.who === 'geto' || f.who === 'kashimo' || f.who === 'higuruma') { staffArc(f, 'abc'[a.i]); } modBF(f, CHAR[f.who].atk[a.i], timed && !(f.who === 'yujiM' && a.i === 2)); }
       else if(f.who==='mahito' && f.distortT>0 && a.i===2){
@@ -11837,8 +11844,33 @@ const ACT = {
       else if (f.who === 'gojo') { f.bfChain = 0; const r = melee(f, 138, CHAR.gojo.atk[a.i], {kb:a.i === 2 ? 580 : 110, launch:a.i === 2 ? -350 : 0, stunT:a.i === 2 ? .48 : .32, col:'#8aeaff'}); if (r === 'hit') { const b = body(opp(f)); ringFx(b.x, b.y, a.i === 2 ? 150 : 90, '#7fd8ff', .28, a.i === 2 ? 7 : 4); if (a.i < 2) opp(f).x += (f.x + f.face * 95 - opp(f).x) * .28; } }
       else { f.bfChain = 0; melee(f, 120, CHAR[f.who].atk[a.i], {kb:a.i === 2 ? 520 : 160, launch:a.i === 2 ? -320 : 0, stunT:a.i === 2 ? .45 : .3}); }
       practiceFlashEnd(f,a);
+      // The last hit commits to recovery only on a block or whiff. Keep normal input buffering.
+      if(a.i===2){
+        f.fullStrings=G.time-(f.lastFinish??-10)<2.6?(f.fullStrings||0)+1:1;
+        f.lastFinish=G.time;
+        if(a.contact!=='hit'){
+          a.dur+=a.contact==='guard'?.12:.16;
+          f.vx=0;
+          a.exposed=true;
+          if(!f.ai && G.time>(f.nextAdvice||0)){
+            f.nextAdvice=G.time+7;
+            toast(a.contact==='guard'?'被挡 · 下次可提前停手':'打空 · 注意距离','#ffd394',{owner:f,size:34,life:.75,y:275});
+          }
+        }
+      }else if(a.contact==='guard' && !f.ai){
+        f.blockCue=G.time+.25;
+      }
     }
-  }, end(f, a) { if (a.queue && a.i < 2) start(f, 'atk', {i:a.i + 1}); else if (!(f.ai && a.aiChain && a.i < 2)) f.atkLock = G.time + (a.i === 2 ? .4 : .25); }},
+  }, end(f, a) { 
+    // A blocked jab can be abandoned. The defender has the same opportunity to stop a queued follow-up.
+    if(f.ai && G.mode!=='story' && a.i===1 && a.contact==='guard' && rand()<.55){
+      a.aiChain=false;a.queue=false;f.plan='retreat';f.think=.18;
+    }
+    if (a.queue && a.i<2) start(f,'atk',{i:a.i+1});
+    else if(!(f.ai && a.aiChain && a.i<2)){
+      if(a.i<2)f.fullStrings=0;
+      f.atkLock=G.time+(a.i===2?.4:.25);
+    } }},
   dash:{dur:.17, pose:() => 'dash', upd(f, a) { f.vx = a.dir * 1150; }},
   blue:{dur:.45, pose:() => 'palm', upd(f, a) {
     if (once(a, 's', .15)) {
@@ -12104,7 +12136,7 @@ const ACT = {
     if (a.t < .38) { f.vx = 0; return; }
     const e = opp(f); f.vx = a.t < .5 && (e.x - f.x) * f.face > 110 ? f.face * 900 : f.vx * .75;
     if (once(a, 'h', .48)) {
-      const precise = a.beat === 1;
+      const precise = a.beat === 1 || (f.ai && a.aiBeat);
       const r = melee(f, 160, precise?21:17, {src:'yheavy', mass:true, kb:900, launch:-300, stunT:.6, heavy:true, col:'#ffd0d8', shake:16, stop:.12});
       if (r === 'hit') {
         const b = body(e);
@@ -13685,7 +13717,7 @@ const GojoArt = (() => {
     }
     hd.t += dt;
     // If player doesn't have enough CE for the chanted tier, fire normal once hold crosses 0.16s
-    if (hd.t >= .16 && f.ce < cfg.ce) {
+    if (hd.t >= .16 && (f.ce < cfg.ce || f.cd['t'+hd.slot]>0)) {
       const slot = hd.slot;
       f.gojoHold = null;
       useTech(f, slot);
@@ -13712,7 +13744,7 @@ const GojoArt = (() => {
     if (!cfg) return;
     if (G.time < (f.confUntil || 0)) { if (!f.ai) toast(confiscated(f), '#d8c48a', { size: 50, life: .8, y: 300, sub: '诛伏赐死' }); return; }
     if (f.burnout > 0) { tryRctRepair(f); return; }
-    if (f.ce < cfg.ce) { useTech(f, slot); return; }
+    if ((f.cd['t'+slot]||0)>0 || f.ce < cfg.ce) { useTech(f, slot); return; }
     f.ce -= cfg.ce;
     if (slot === 'K') {
       f.cd.tK = 3.2;
@@ -13905,7 +13937,7 @@ function wideSlash(f){
 function modBF(f, base = 13, timed = false) {
   const d = opp(f); if (!inFront(f, d, f.who === 'yuta' || f.who === 'geto' || f.who === 'kashimo' ? 175 : 130)) return;
   const r = hit(f, d, base * 2.5, {melee:true, src:'bf', kb:850, launch:-420, stop:.16, shake:18, heavy:true, col:'#ff2a2a', stunT:.55, quiet:true});
-  if (r !== 'hit') return;
+  if (r !== 'hit' || f.act?.contact==='guard') return;
   const b = body(d); if(!RM&&!d.guard){lightning(b.x-f.face*20,b.y);radialLines(b.x,b.y,'#070a15',22,.27);}
   if(!d.guard)camPunch(1.11,b.x,b.y,.22);
   if (f.who === 'kashimo') addCharge(d, 1, f);
@@ -14371,6 +14403,7 @@ function enterHeian(f, active = false) {
   return true;
 }
 function start(f, name, extra = {}) {
+  if(name!=='atk'&&name!=='dash')f.fullStrings=0;
   f.act = Object.assign({name, t:0, dur:ACT[name].dur, ev:{}}, extra);
   startActionAudio(f, name);
   if(f.who==='yuki')YukiArt.start(f,name);
@@ -14386,11 +14419,28 @@ const YSHADOW = {K:{name:'玉犬 · 影', act:'ydogs', ce:18, cd:3}, L:{name:'�
 const HEIAN_TECH = {K:{name:'强化解', act:'dismantle', ce:10, cd:1.2}, L:{name:'强化捌', act:'cleave', ce:20, cd:3.5}, U:{name:'世界斩', act:'wslash', ce:80, cd:12}};
 function techOf(f, slot) { if (storyLock(f, slot) || G.time < (f.confUntil || 0)) return null; if(slot==='L' && wideReady(f))return wideTech; if (f.who === 'sukuna' && inYorozuDuel()) return YSHADOW[slot] || null; if (f.who === 'sukuna' && f.heian && HEIAN_TECH[slot]) return HEIAN_TECH[slot]; if (f.who === 'dabura' && slot === 'O' && holeStage()) return null; return f.who === 'dabura' && slot === 'I' && holeStage() ? (f.holeUsed || (f.ai && !f.rctOn) ? null : HOLE) : TECH[f.who][slot]; }
 // 只读取施放条件；攻击、受击和短暂硬直仍交给原有输入缓冲处理。
+function shortVoid(f,slot){
+  return f.who==='gojo' && slot==='I' && !G.domain && !G.dual && f.ce<100;
+}
+function skillHint(f,slot){
+  if(f.who==='gojo' && ['K','L','U'].includes(slot)){
+    const t=f.cd['t'+slot];
+    return t>0?'咏唱冷却 '+t.toFixed(1)+'秒 · 可点按':'长按咏唱 '+({K:38,L:45,U:95})[slot];
+  }
+  if(slot==='K'&&f.who==='dabura')return '长按光矛 30';
+  if(slot==='U'&&f.who==='megumi')return '长按坠落 45';
+  if(slot==='U'&&f.who==='kenjaku')return '长按蓄力 · 消耗储备';
+  if(slot==='U'&&f.who==='yuji')return '出拳前补按普攻';
+  if(slot==='U'&&f.who==='jogo'&&f.heat)return '积热加成 +'+2*f.heat;
+  if(slot==='I'&&shortVoid(f,slot))return '瞬发 · 100咒力完整展开';
+}
 function skillStatus(f, slot) {
   if(slot==='I'&&hgCanReview(f))return {name:'复核',ce:0,cd:0,cdT:0,cdM:1,off:false,reason:''};
   const love = f.who === 'yuta' && inLove(f), copy = f.who === 'yuta' && slot === 'K', jac = love && slot === 'U';
   const raw = f.who === 'sukuna' && inYorozuDuel() ? (YSHADOW[slot] || null) : f.who === 'sukuna' && f.heian && HEIAN_TECH[slot] ? HEIAN_TECH[slot] : f.who === 'dabura' && slot === 'O' && holeStage() ? null : f.who === 'dabura' && slot === 'I' && holeStage() ? HOLE : (TECH[f.who] || {})[slot];
   let tv = slot==="L" && wideReady(f)?wideTech:raw, cdT = 0, cdM = 1, reason = '';
+  if(shortVoid(f,slot))tv={...raw,name:'0.2秒无量空处',ce:60,cd:8};
+  if(f.who==='mahoraga'&&slot==='U')tv=techView(f,slot)||raw;
   if (copy) { const C = COPY[f.copies[f.copyIdx]]; tv = techView(f,slot); cdT = f.cd[love ? 'katana' : 'c_' + f.copies[f.copyIdx]] || 0; cdM = love ? .9 : C.cd; }
   else if(slot==='U' && linked(f) && !love) tv=techView(f,slot);
   else if (jac) { tv = techView(f,slot); cdT = f.cd.jacob || 0; cdM = 1.4; }
@@ -14469,7 +14519,7 @@ function drawSkillStatus(c, f, x, y, width = 1480, keys = ['K','L','U','I']) {
     while (fs > 11 && c.measureText(title).width > w-20) { fs--; c.font = '700 '+fs+'px ' + SANS; }
     c.fillStyle = st.off ? (isForm && formOn ? (isSuk ? '#ff9480' : '#9eefff') : '#c1c5d0') : '#e8f4ff'; c.fillText(title,sx+10,y+23);
     c.font = '600 '+(w < 250 ? 13 : 16)+'px ' + SANS; c.fillStyle = isForm && formOn ? (isSuk ? '#ff6b6b' : '#8aeaff') : st.off ? '#ffb39c' : '#92d8b5';
-    c.fillText((w < 250 ? skillReasonShort(st) : st.reason) || (st.drain ? '主动清空咒力 / 半血自动' : isWorld ? '三束缚 · 破防破无下限' : '可使用'),sx+10,y+46); c.restore();
+    c.fillText((w < 250 ? skillReasonShort(st) : st.reason) || skillHint(f,slots[i]) || (st.drain ? '主动清空咒力 / 半血自动' : isWorld ? '三束缚 · 破防破无下限' : '可使用'),sx+10,y+46); c.restore();
   }
   c.restore();
 }
@@ -14495,7 +14545,7 @@ function performTech(f, slot) {
   if (T.act === 'ymaho' && (f.yMahoUsed || (f.yTurns || 0) < 4)) { if (!f.ai) toast(f.yMahoUsed ? '魔虚罗一局只能召唤一次' : '先让法阵完成分析', '#fff2c8', {size:50, life:.9, y:300}); return; }
   if (T.act === 'ktrans' && f.transUsed) { if (!f.ai) toast('抽出的术式只能用一次', '#bfe6ff', {size:46, life:.9, y:300}); return; }
   if (f.burnout > 0) { if (f.who === 'gojo' && GojoArt.tryRctRepair(f)) return; toast(f.who === 'gojo' ? '术式烧断中' : '术式无法使用', '#aaa', {size:50, life:.7, y:300}); return; }
-  if (T.cd && (f.cd['t' + slot] || 0) > 0) { toast(skillStatus(f,slot).reason, '#9aa', {size:46, life:.5, y:300}); return; }
+  if ((T.cd || shortVoid(f,slot)) && (f.cd['t' + slot] || 0) > 0) { toast(skillStatus(f,slot).reason, '#9aa', {size:46, life:.5, y:300}); return; }
   if(T.act==='tyrant'){
     const why=tyrantReason(f);
     if(why){if(!f.ai)toast(why,'#f8bba5',{owner:f,life:.6,size:36});return}
@@ -14719,9 +14769,11 @@ function aiTech(f, slot, cdKey, cdT) {
   if (f.who === 'yorozu' && slot === 'I' && G.time >= (f.ySphereUntil || 0) && !(G.dual && G.dual.go === f)) return false;
   if (T.act === 'hsword' && !(f.swordT > 0)) return false;
   if (T.act === 'domain' && opp(f).who === 'toji') return false;   // 领域对他没用
-  if (f.ce < T.ce || (f.cd[cdKey] || 0) > 0) return false;
+  if ((f.cd[cdKey] || 0)>0 || skillStatus(f,slot).off) return false;
   if (f.burnout > 0 && !(f.who === 'yuta' && inLove(f))) return false;
-  f.cd[cdKey] = cdT; useTech(f, slot); return true;
+  useTech(f, slot);
+  f.cd[cdKey] = cdT;
+  return true;
 }
 // 训练场的靶子：静止，或者一直防御
 function dummyThink(f) {
@@ -14741,10 +14793,60 @@ function trainTick(dt) {
   practiceTick();
   if (G.tDmg && G.tDmg.t > 0) { G.tDmg.t -= dt; if (G.tDmg.t <= 0) { G.tDmg.combo = 0; G.tDmg.n = 0; } }
 }
+// In free matches, commit to slow techniques only after making room.
+function shrineTactics(f,p,d,free,canTech){
+  const lock=Math.max(p.stun,p.hitstun), danger=p.act?.name==='atk'&&d<200;
+  const open=d>455 || lock>.46 || p.act?.exposed;
+  const form=f.heian, infinity=p.who==='gojo'&&p.burnout<=0&&!p.guard&&p.ce>=8;
+  const ready=f.ce>=150 && free && !(f.cd.domain>0) && p.who!=='toji';
+  if(canTech){
+    if(!form && f.prepC && f.prepD && f.ce>=60 && !infinity && d>310 && p.guard && aiTech(f,'U','fuga',9))return;
+    if(ready && (open||infinity||p.guard) && aiTech(f,'I','domain',22))return;
+    if(form && (d>570||lock>.85||infinity&&d>355) && (infinity||rand()<.56) && aiTech(f,'U','worldAI',12))return;
+    if(!form && f.prepD && f.prepC && !infinity && (d>440||lock>.62) && aiTech(f,'U','fuga',9))return;
+    // Save enough energy to answer a barrier rather than feeding Infinity with punches.
+    if(infinity && free && !form && f.ce>=105 && !(f.cd.domain>0) && d>230){
+      f.plan=d<650?'retreat':'hold';f.think=.22;return
+    }
+    if(d<(form?220:180) && !danger && !infinity && (lock>.22||p.guard||p.act?.exposed||rand()<.32)
+       && aiTech(f,'L','cleave',3.5))return;
+    if(d>175 && d<1150 && (!infinity||f.ce<100) && aiTech(f,'K','dismantle',1.25))return;
+  }
+  if(d<162 && !infinity && !(f.atkLock>G.time)){
+    start(f,'atk',{i:0,queue:true,aiChain:rand()<.70});return
+  }
+  if(d<325 && (infinity||f.atkLock>G.time||ready||!form&&f.prepD&&f.prepC)){
+    f.plan='retreat';f.think=.24;return
+  }
+  f.plan='approach';f.think=Math.min(f.think,.19);
+}
 function aiThink(f, dt) {
   if(hgCanReview(f)&&f.review.unsupported)hgReview(f);
   if (G.ph && G.ph.stealth && f === G.E) { f.vx = 0; f.guard = false; return; }
-  const p = G.P, D = DIFF[G.diff], dx = p.x - f.x, dist = Math.abs(dx);
+  const p = opp(f), D = DIFF[G.diff], dx = p.x - f.x, dist = Math.abs(dx);
+  if(f.hitstun>0||f.stun>0)f.guardT=0;
+  const punch=p.act?.name==='atk'?p.act:null;
+  // Decide once on a visible opening. Walk into range, without a free hit or invincibility.
+  if(punch?.exposed && !f.act && f.hitstun<=0 && f.stun<=0 && onGround(f) && !(f.basket>0) && dist<265){
+    if(punch.reply===undefined)punch.reply=rand()<Math.min(.92,D.guard+.37+(p.fullStrings>=2?.20:0));
+    if(punch.reply && G.time>=(f.atkLock||0)){
+      f.guardT=0;f.guard=false;f.face=Math.sign(dx)||f.face;
+      if(dist>125){f.vx=f.face*CHAR[f.who].spd;return}
+      f.vx=0;start(f,'atk',{i:0,queue:true,aiChain:rand()<.72});return
+    }
+  }
+  // Repeated full strings teach the defender to take the next close opening.
+  if(!f.act && !p.act && p.fullStrings>=2 && G.time-p.lastFinish<1.4 &&
+     dist<155 && f.hitstun<=0 && f.stun<=0 && onGround(f) &&
+     f.plannedFor!==p.lastFinish && !(f.basket>0) && !(f.guardT>0)){
+    f.plannedFor=p.lastFinish;
+    if(rand()<D.guard+.25)f.think=Math.min(f.think,.06);
+  }
+  // Reset the decision delay on safe special follow-ups, never cancel the active move.
+  if(G.mode!=='story' && !f.act && !f.guardT && !f.guard && f.hitstun<=0 && f.stun<=0 && f.burnout<=0){
+    if(f.who==='kashimo' && p.charge>=2 && !(f.cd.zap>0) && !(f.cd.tK>0) && f.ce>=20)f.think=Math.min(f.think,.06);
+    if(f.who==='kenjaku' && f.orbs>=2 && G.fields.some(q=>q.owner===f&&q.kind==='grav') && !(f.cd.uzu>0))f.think=Math.min(f.think,.08);
+  }
   if (f.guardT > 0) { f.guardT -= dt; f.guard = true; f.vx = 0; return; }
   f.guard = false;
   if (f.act || f.hitstun > 0 || f.stun > 0) return;
@@ -14752,20 +14854,38 @@ function aiThink(f, dt) {
   // 看到对手结印，跟着展开领域
   const domCost = storyLock(f, 'I') || G.time < (f.confUntil || 0) || (f.who === 'sukuna' && inYorozuDuel()) || (f.who === 'yorozu' && G.time >= (f.ySphereUntil || 0)) ? Infinity : f.who === 'sukuna' ? 150 : (TECH[f.who].I && TECH[f.who].I.act === 'domain' ? TECH[f.who].I.ce : Infinity);
   if (p.hidden > 0) { f.vx = 0; return; }   // 蝇头掩护：电脑找不到他
-  if (p.act && p.act.name === 'domain' && !p.act.seenDom && f.burnout <= 0 && f.ce >= domCost && !G.domain && !G.dual) {
+  if (p.act && p.act.name === 'domain' && (G.mode==='story'||!(f.cd.domain>0)) && !p.act.seenDom && !skillStatus(f,'I').off && f.burnout <= 0 && f.ce >= domCost && !G.domain && !G.dual) {
     p.act.seenDom = true;
-    if (rand() < D.clash * 2) { if (f.who === 'sukuna') { f.ce -= 150; f.cd.domain = 22; start(f, 'domain'); } else { f.cd.domain = 20; useTech(f, 'I'); } return; }
+    if (rand() < (G.mode!=='story'&&f.who==='sukuna'?.82:D.clash*2)) { if (f.who === 'sukuna') { f.ce -= 150; f.cd.domain = 22; start(f, 'domain'); } else { f.cd.domain = 20; useTech(f, 'I'); } return; }
   }
   if (p.act && p.act.name === 'wslash' && p.act.t > 1.1 && !p.act.rolled && onGround(f)) { p.act.rolled = true; if (rand() < D.dodge + .3) { f.vy = -1000; return; } }   // 电脑也会试着跳起来躲斩断世界的解
+  // React once to visible ranged wind-ups. Blocking costs CE and still takes chip.
+  if(G.mode!=='story' && f.who==='sukuna' && p.act && onGround(f) && dist>205 && dist<1100 &&
+     !p.act.readCast && p.act.t>.16 && p.face===-f.face){
+    const spell=p.act.name;
+    if(['purple','red','purelove','cpierce','fuga'].includes(spell)){
+      p.act.readCast=true;
+      if(rand()<D.guard+.38){
+        if(spell==='purple' || spell==='red'){
+          const flight=Math.max(0,dist-160)/(spell==='purple'?1050:1700);
+          f.guardT=Math.max(.2,(spell==='purple'?.75:.32)-p.act.t+flight+.12);
+          f.vx=0;f.guard=true;return
+        }
+        f.plan='retreat';f.think=.2;
+      }
+    }
+  }
   // 躲避飞行物
   for (const pr of G.projs) if (pr.owner === p && !pr.seen && Math.abs(pr.x - f.x) < 520 && Math.sign(f.x - pr.x) === Math.sign(pr.vx)) {
     pr.seen = true;
     if (rand() < D.dodge * (p.who === 'toji' ? .6 : 1) + (p.vow === 'reveal' ? .25 : 0)) { if (pr.kind === 'purple' || rand() < .5) { if (onGround(f)) f.vy = -1000; } else if(f.who==='toji')tojiDash(f,-f.face);else start(f, 'dash', {dir:-f.face}); return; }
   }
   // 防御玩家的近身攻击
-  if (p.act && p.act.name === 'atk' && !p.act.seen && dist < 220) {
+  if (punch && !punch.ev.h && !punch.seen && dist < 220 && onGround(f)) {
     p.act.seen = true;
-    if (rand() < D.guard * (p.who === 'toji' ? .6 : 1)) { f.guardT = .35; return; }
+    const known=G.time-p.lastFinish<2.6?Math.min(2,p.fullStrings||0):0;
+    const chance=Math.min(.79,D.guard*(p.who==='toji'?.65:1)+known*.24);
+    if(rand()<chance){f.guard=true;f.vx=0;f.guardT=.34;return}
   }
   const spd = CHAR[f.who].spd * (f.burstTime>0?1.25:1) * (f.amberT > 0 ? 1.3 : 1) * (f.twistT > 0 ? .6 : 1) * (f.gardenT > 0 ? 1.15 : 1) * (f.scaleT > 0 ? 1.22 : 1) * (f.yArmorT > 0 ? 1.18 : 1), keep = f.who === 'gojo' ? 380 : 140;   // 五条悟喜欢保持中距离
   if (f.plan === 'approach') f.vx = Math.sign(dx) * spd * (dist > keep ? 1 : 0);
@@ -14777,6 +14897,11 @@ function aiThink(f, dt) {
   // 领域并存时，有结界的一方会重新展开补结界
   if (G.dual && G.dual.go === f && G.dual.hp < 55 && rand() < .6 && aiTech(f, 'I', 'reinf', 1.2)) return;
   const free = !G.domain && !G.dual;
+  // Optional forms consume all CE. Prefer a safe gap while reserves are low.
+  const duelAI=G.mode!=='story';
+  if(duelAI && canTech && free && dist>310 && ce<36 && f.hp>f.maxHp*.5 &&
+    ((f.who==='gojo'&&!f.unmasked)||(f.who==='sukuna'&&!f.heian)) &&
+    aiTech(f,'O','formAI',4)) return;
   if (f.who === 'sukuna' && G.mode === 'story' && LEVELS[G.lv].basket && G.domain && G.domain.owner !== f && G.domain.kind !== 'shrine' && !(f.basketCd > 0) && rand() < .7) {
     f.basket = 2; f.basketCd = 5.5; f.vx = 0; f.guard = false; const b = body(f);
     toast('弥虚葛笼', '#e8d8b0', {size:64, life:1, x:b.x, y:b.y - 240, sub:'对抗必中的结界术'}); if (!G.flags.basket) { G.flags.basket = true; startScene(SCRIPT.s3.basket()); } return;
@@ -14791,10 +14916,11 @@ function aiThink(f, dt) {
       if (dist < 170) { start(f, 'atk', {i:0, queue:true, aiChain:rand()<.7}); return; }
       f.plan = 'approach'; return;
     }
+    if(duelAI)return shrineTactics(f,p,dist,free,canTech);
     const domainOK = canTech && ce >= 150 && (cd.domain || 0) <= 0 && free && !storyLock(f, 'I');
     if (domainOK && p.who !== 'toji' && rand() < (p.who === 'gojo' ? .55 : .4)) { f.ce -= 150; cd.domain = 22; start(f, 'domain'); return; }
-    if (canTech && f.prepD && f.prepC && ce >= 60 && (cd.fuga || 0) <= 0 && dist > 190 && rand() < .6) { f.ce -= 60; cd.fuga = 9; start(f, 'fuga'); return; }   // 解和捌都打中过才能开
-    if (canTech && f.prepD && f.prepC && ce >= 60 && (cd.fuga || 0) <= 0 && dist <= 190 && rand() < .6) { f.plan = 'retreat'; f.think = .7; return; }   // 准备好了就退开，找距离放开
+    if ((!duelAI||!f.heian) && canTech && f.prepD && f.prepC && ce >= 60 && (cd.fuga || 0) <= 0 && dist > 190 && rand() < .6) { f.ce -= 60; cd.fuga = 9; start(f, 'fuga'); return; }   // 解和捌都打中过才能开
+    if ((!duelAI||!f.heian) && canTech && f.prepD && f.prepC && ce >= 60 && (cd.fuga || 0) <= 0 && dist <= 190 && rand() < .6) { f.plan = 'retreat'; f.think = .7; return; }   // 准备好了就退开，找距离放开
     if (canTech && !f.prepD && ce >= 70 && dist < 160 && rand() < .2) { f.plan = 'retreat'; f.think = .4; return; }   // 还没用解切过，退开放解
     if (dist < 160) {
       if (canTech && ce >= 20 && (cd.cleave || 0) <= 0 && rand() < .35) { f.ce -= 20; cd.cleave = 5; start(f, 'cleave'); return; }
@@ -14804,7 +14930,7 @@ function aiThink(f, dt) {
     if (canTech && dist < 900 && ce >= 10 && (cd.dismantle || 0) <= 0 && rand() < .5) { f.ce -= 10; cd.dismantle = 1.4; start(f, 'dismantle'); return; }
   } else if (f.who === 'gojo') {
     if (ce < 45 && f.burnout <= 0 && rand() < .6) { f.guardT = .9 + .6 * rand(); return; }   // 咒力低时关掉无下限防御回蓝
-    if (free && rand() < .3 && aiTech(f, 'I', 'domain', 20)) return;
+    if (free && (ce>=100?rand()<.3:duelAI&&dist<310&&rand()<.35) && aiTech(f, 'I', 'domain', ce>=100?20:8)) return;
     if (dist > 300 && rand() < .2 && aiTech(f, 'U', 'purple', 12)) return;
     if (dist < 160) {
       if (rand() < .3 && aiTech(f, 'L', 'red', 2.5)) return;
@@ -14814,6 +14940,7 @@ function aiThink(f, dt) {
     if (dist < 700 && rand() < .4 && aiTech(f, 'L', 'red', 2.5)) return;
     if (dist > 250 && dist < 650 && rand() < .4 && aiTech(f, 'K', 'blue', 3.5)) return;
   } else if (f.who === 'mahoraga') {
+    if(duelAI && (Object.values(f.adapt).some(a=>a&&!a.done)||dist<160&&p.act) && aiTech(f,'I','wheelAI',10))return;
     if (dist < 175) {
       if (rand() < .3 && aiTech(f, 'L', 'slam', 3.5)) return;
       if (rand() < .8) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
@@ -14827,7 +14954,8 @@ function aiThink(f, dt) {
       if (rand() < .6 && aiTech(f, 'K', 'aiKatana', 1)) return;
     }
     if (free && rand() < .3 && aiTech(f, 'I', 'domain', 20)) return;
-    f.copyIdx = Math.floor(rand() * f.copies.length);
+    const available=f.copies.map((k,i)=>i).filter(i=>!(f.cd['c_'+f.copies[i]]>0)&&copyCost(f,COPY[f.copies[i]])<=ce);
+    if(available.length)f.copyIdx=available[Math.floor(rand()*available.length)];
     if (p.stun <= 0 && dist < 1000 && rand() < .25 && aiTech(f, 'K', 'copy', 2.5)) return;
     if (dist > 300 && rand() < .16 && aiTech(f, 'U', 'love', 12)) return;
     if (dist < 330 && rand() < .3 && aiTech(f, 'L', 'rika', 3)) return;
@@ -14836,9 +14964,11 @@ function aiThink(f, dt) {
       f.plan = 'hold'; return;
     }
   } else if (f.who === 'kenjaku') {
+    if(duelAI && dist>300 && !(f.orbs>0) && aiTech(f,'K','horde',4))return;
     if (free && rand() < .3 && aiTech(f, 'I', 'domain', 22)) return;
-    if (dist > 220 && rand() < .3 && aiTech(f, 'U', 'uzu', 3)) { if (f.act && f.act.name === 'kuzu') f.act.aiT = rand() < .35 ? .3 + 1.3 * rand() : .1; return; }
-    if (dist < 700 && rand() < .3 && aiTech(f, 'L', 'grav', 6)) return;
+    if(duelAI && f.orbs>=2 && dist<700 && ce>=60 && aiTech(f,'L','grav',8))return;
+    if (dist > 220 && (f.orbs>=2||rand()<.3) && aiTech(f, 'U', 'uzu', 3)) { if (f.act && f.act.name === 'kuzu') f.act.aiT = f.orbs>=2 ? (dist<480?.34:.28+(40-5*f.orbs)/30) : rand() < .35 ? .3 + 1.3 * rand() : .1; return; }
+    if (dist < 700 && rand() < .3 && aiTech(f, 'L', 'grav', 8)) return;
     if (dist > 250 && rand() < .35 && aiTech(f, 'K', 'horde', 4)) return;
     if (dist < 170) {
       if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
@@ -14848,7 +14978,10 @@ function aiThink(f, dt) {
     if (f.ce >= 70 && !(f.zone > 0) && rand() < .15 && aiTech(f, 'I', 'focus', 18)) return;
     if (dist > 200 && dist < 480 && rand() < .35 && aiTech(f, 'L', 'kick', 3)) return;
     if (dist < 260 && rand() < .35 && aiTech(f, 'K', 'div', 1.6)) return;
-    if (dist < 200 && (p.guard || rand() < .2) && aiTech(f, 'U', 'heavy', 4)) return;
+    if (dist < 200 && (p.guard || rand() < .2) && aiTech(f, 'U', 'heavy', 4)) {
+      if(f.act)f.act.aiBeat=rand()<D.guard+(f.zone>0?.25:0);
+      return;
+    }
     if (dist < 170) {
       if (rand() < .92) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .85}); return; }
       f.plan = 'hold'; return;
@@ -14857,7 +14990,7 @@ function aiThink(f, dt) {
     if (dist < 200 && p.stun > 0 && rand() < .9) { start(f, 'atk', {i:0, queue:true, aiChain:true}); return; }
     if (f.ce >= 100 && !(f.gardenT > 0) && rand() < .2 && aiTech(f, 'I', 'garden', 14)) return;
     if (dist < 220 && rand() < .24 && aiTech(f, 'O', 'rabbit', 7)) return;
-    if (dist > 180 && dist < 760 && rand() < .45 && aiTech(f, 'U', 'elephant', 6)) return;
+    if (dist > 180 && dist < 760 && (p.stun>.3||rand() < .45) && aiTech(f, 'U', 'elephant', 6)) return;
     if (dist > 90 && rand() < .5 && aiTech(f, 'K', 'dog', 3)) return;
     if (rand() < .45 && aiTech(f, 'L', 'nue', 4)) return;
     if (dist < 170) {
@@ -14866,7 +14999,7 @@ function aiThink(f, dt) {
     }
   } else if (f.who === 'higuruma') {
     const courtLv = G.mode === 'story' && LEVELS[G.lv] && LEVELS[G.lv].court;
-    if (f.swordT > 0 && dist < 260 && aiTech(f, 'U', 'sword', 1.5)) return;
+    if (f.swordT > 0 && dist < 200 && aiTech(f, 'U', 'sword', 1.5)) return;
     if (f.swordT > 0) { f.plan = 'approach'; return; }
     if (!courtLv && opp(f).who !== 'toji' && hgScore(f) >= 12 && rand() < .45 && aiTech(f, 'I', 'court', 20)) return;
     if (dist < 230 && rand() < .35 && aiTech(f, 'K', 'smash', 3)) return;
@@ -14884,7 +15017,7 @@ function aiThink(f, dt) {
     f.plan = f.yArmorT > 0 ? 'approach' : dist < 250 ? 'retreat' : 'approach'; return;
   } else if (f.who === 'choso') {
     if (!(f.scaleT > 0) && rand() < .18 && aiTech(f, 'I', 'scale', 16)) return;
-    if (dist > 140 && dist < 440 && rand() < .32 && aiTech(f, 'O', 'cblade', 5.5)) return;
+    if (dist > 140 && dist < 440 && (p.bPoison>0||rand() < .32) && aiTech(f, 'O', 'cblade', 5.5)) return;
     if (dist > 240 && rand() < .35 && aiTech(f, 'K', 'pierce', 1.8)) { if (f.act && f.act.name === 'cpierce') f.act.aiT = .2 + rand() * .9; return; }
     if (dist > 140 && dist < 520 && rand() < .35 && aiTech(f, 'L', 'nova', 3)) return;
     if (dist > 300 && rand() < .32 && aiTech(f, 'U', 'bmet', 2.6)) return;
@@ -14893,9 +15026,15 @@ function aiThink(f, dt) {
       f.plan = 'hold'; return;
     }
   } else if (f.who === 'jogo') {
+    if(duelAI && dist>205 && dist<900){
+      if((f.heat>=2||p.hp<26) && (dist>415||p.stun>.32||p.hitstun>.3) && aiTech(f,'U','meteor',10))return;
+      if((!(f.heat>0)||dist<360) && aiTech(f,'K','insect',2.6)){f.plan='retreat';return}
+      if(f.heat===1 && aiTech(f,'L','volc',4))return;
+    }
     if (free && rand() < .25 && aiTech(f, 'I', 'domain', 20)) return;
-    if (dist > 240 && rand() < .2 && aiTech(f, 'U', 'meteor', 10)) return;
+    if (dist > 240 && (!duelAI || dist>420 || p.stun>.35) && (f.heat>=2 || p.hp<30 || rand()<.08) && aiTech(f, 'U', 'meteor', 10)) return;
     if (dist < 900 && rand() < .35 && aiTech(f, 'L', 'volc', 4)) return;
+    if(duelAI && dist>160 && dist<390 && (cd.insect>0||cd.volc>0) && (f.face>0?f.x-WALL_L:WALL_R-f.x)>200){f.plan='retreat';return}
     if (dist > 200 && rand() < .45 && aiTech(f, 'K', 'insect', 2.6)) return;
     if (dist < 170) {
       if (rand() < .8) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .7}); return; }
@@ -14903,7 +15042,7 @@ function aiThink(f, dt) {
     }
   } else if (f.who === 'mahito') {
     if (f.ce >= 120 && rand() < .25 && aiTech(f, 'I', 'mdom', 16)) return;
-    if (dist < 230 && rand() < .45 && aiTech(f, 'K', 'touch', 3)) return;
+    if (dist < 230 && (p.guard||rand()<.45) && aiTech(f, 'K', 'touch', 3)) return;
     if (dist > 260 && rand() < .3 && aiTech(f, 'U', 'batai', 6)) return;
     if (dist > 300 && rand() < .35 && aiTech(f, 'L', 'kaizo', 5)) return;
     if (dist < 170) {
@@ -14911,6 +15050,8 @@ function aiThink(f, dt) {
       f.plan = 'hold'; return;
     }
   } else if (f.who === 'kashimo') {
+    if(duelAI && p.charge>0 && (p.charge>=2||p.chargeT<1.5) && aiTech(f,'K','zap',f.amberT>0?1.5:5))return;
+    if(duelAI && !p.charge && dist>185 && dist<360 && aiTech(f,'L','thrust',3))return;
     if (!f.amberUsed && (f.hp < f.maxHp * .6 || p.hp < p.maxHp * .5) && rand() < .3 && aiTech(f, 'I', 'amber', 5)) return;
     if (p.charge > 0 && (p.charge >= 2 || f.amberT > 0 || (p.chargeT || 0) < 2) && rand() < .75 && aiTech(f, 'K', 'zap', f.amberT > 0 ? 1.5 : 5)) return;
     if (dist > 200 && dist < 430 && rand() < .3 && aiTech(f, 'L', 'thrust', 3)) return;
@@ -14922,7 +15063,7 @@ function aiThink(f, dt) {
   } else if (f.who === 'yuki') {
     if (f.hp < f.maxHp * .5 && !f.yHoleUsed && rand() < .5 && aiTech(f, 'I', 'yhole', 5)) return;
     if (!(f.massT > 0) && dist < 500 && rand() < .2 && aiTech(f, 'U', 'star', 14)) return;
-    if (dist > 160 && dist < 420 && rand() < .35 && aiTech(f, 'K', 'mass', 3)) return;
+    if (dist > 160 && dist < 420 && (f.massT>0||rand()<.35) && aiTech(f, 'K', 'mass', 3)) return;
     if (dist > 280 && rand() < .35 && aiTech(f, 'L', 'garuda', 3)) return;
     if (dist < 170) {
       if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
@@ -14933,7 +15074,7 @@ function aiThink(f, dt) {
     if (!f.night && f.stock>=2000 && dist > 260 && rand() < .2 && aiTech(f, 'I', 'uzu', 18)) return;
     if (dist < 800 && rand() < .3 && aiTech(f, 'L', 'kuchi', 7)) return;
     if (p.stun > .5 && dist < 230) { start(f, 'atk', {i:0, queue:true, aiChain:true}); return; }
-    if (dist > 220 && rand() < .4 && aiTech(f, 'K', 'rainbow', 2.6)) return;
+    if (dist > 220 && (f.night>0||rand()<.4) && aiTech(f, 'K', 'rainbow', 2.6)) return;
     if (dist > 260 && rand() < .25 && aiTech(f, 'U', 'horde', 5)) return;
     if (dist < 200) {
       if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
@@ -14944,7 +15085,7 @@ function aiThink(f, dt) {
     if (!(f.hidden > 0) && dist > 260 && rand() < .12 && aiTech(f, 'I', 'flies', 16)) return;
     if (f.hidden > 0 && dist > 150) { f.plan = 'approach'; return; }
     if (dist > 220 && dist < 760 && rand() < .4 && aiTech(f, 'K', 'spear', 2.2)) return;
-    if (dist > 120 && dist < 420 && rand() < .25 && aiTech(f, 'U', 'soul', 6)) return;
+    if (dist > 120 && dist < 420 && (f.burstTime>0||rand()<.25) && aiTech(f, 'U', 'soul', 6)) return;
     if (dist < 230 && rand() < .3 && aiTech(f, 'L', 'cloud', 4)) return;
     if (dist < 170) {
       if (rand() < .9) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .8}); return; }
@@ -14968,7 +15109,7 @@ function aiThink(f, dt) {
       if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
       f.plan = 'hold'; return;
     }
-    if (dist < (wideReady(f)?1100:480) && rand() < .35 && aiTech(f, 'L', 'ydis', 3)) return;
+    if (dist < (wideReady(f)?1100:480) && (wideReady(f)||rand()<.35) && aiTech(f, 'L', 'ydis', 3)) return;
     if (dist >= 250 && rand() < .4 && aiTech(f, 'K', 'pb', 2.2)) return;
   }
   if (onGround(f) && rand() < .08) f.vy = -950;
@@ -14988,6 +15129,11 @@ function control(f) {
     if (isPressed('KeyK')) f.kT = performance.now();
     if (f.kT && isHeld('KeyK') && !f.kCycled && performance.now() - f.kT > 350 && !inLove(f)) { f.kCycled = true; cycleCopy(f); }
   }
+  if(isPressed('KeyJ') && (!f.act||f.act.name==='atk')){
+    f.punchTaps=(f.punchTaps||[]).filter(t=>G.time-t<.45);
+    f.punchTaps.push(G.time);
+    if(f.act?.name==='atk'&&f.punchTaps.length>=4)f.act.mashed=true;
+  }
   const heavyBeat = f.act?.name === 'yheavy' && !f.act.ev.h;
   // 输入缓冲：硬直或出招中按下的键记 0.3 秒，能动了再生效（乙骨的 K 松开才放，不缓冲；三连中的 J 由出拳自己接）
   if (f.ko || f.hitstun > 0 || f.stun > 0 || f.act) {
@@ -14997,6 +15143,7 @@ function control(f) {
   const a = f.act;
   if (a) {
     if (heavyBeat && isPressed('KeyJ')) a.beat = !a.beat && a.t >= heavyWindow(f) ? 1 : -1;
+    if(a.name==='atk' && a.i<2 && a.contact==='guard' && isHeld('KeyS','ArrowDown')){a.queue=false;return}
     if (a.name === 'atk' && isPressed('KeyJ')) { a.queue = true; a.np = (a.np || 0) + 1; if (a.np === 1) a.pt = a.t; }
     if (isReleased('KeyK')) { f.kT = 0; f.kCycled = false; }
     return;
@@ -15017,7 +15164,7 @@ function control(f) {
     return;
   }
   if (isPressed('ShiftLeft', 'ShiftRight') && f.dashCd <= 0 && f.ce >= 5) { f.ce -= 5; f.dashCd = .45; f.invul = .14; start(f, 'dash', {dir:dir || f.face}); dustFx(f.x, f.K, -(dir || f.face)); return; }
-  if (isPressed('KeyJ')) { start(f, 'atk', {i:0}); return; }
+  if (isPressed('KeyJ') && G.time>=(f.atkLock||0)) { start(f, 'atk', {i:0}); return; }
   if (f.who === 'yuta' && isReleased('KeyK')) { const cyc = f.kCycled; f.kT = 0; f.kCycled = false; if (!cyc) { useTech(f, 'K'); return; } }
   if (f.who === 'gojo') {
     for (const [code, slot] of [['KeyK', 'K'], ['KeyL', 'L'], ['KeyU', 'U']]) {
@@ -17017,7 +17164,7 @@ function drawActFx(c, f, t) {
     c.strokeStyle = `rgba(255,255,255,${.45 + .5 * k})`; c.lineWidth = 2 + 2.5 * k; c.beginPath(); c.moveTo(0, a.y); c.lineTo(VW, a.y); c.stroke(); c.setLineDash([]);
     c.font = `900 28px ${SANS}`; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#050508'; c.strokeText('跳！', f.x, a.y - 30); c.fillStyle = '#ffffff'; c.fillText('跳！', f.x, a.y - 30); c.restore();
   }
-  if ((f === G.P || (G.mode === 'local' && !f.ai)) && a.name === 'atk' && f.who !== 'mahoraga' && f.who !== 'toji' && a.t >= bfWin(f) - .015 && a.t <= .1 && !a.np) {   // 黑闪时机提示
+  if ((f === G.P || (G.mode === 'local' && !f.ai)) && a.name === 'atk' && f.who !== 'mahoraga' && f.who !== 'toji' && a.t >= bfWin(f) - .015 && a.t <= .1 && !a.np && (f.punchTaps||[]).filter(t=>G.time-t<.45).length<3) {   // 黑闪时机提示
     const p = f.J.hF, k = (a.t - (bfWin(f) - .015)) / (.115 - bfWin(f)); c.save(); c.strokeStyle = `rgba(255,40,40,${.9 * k})`; c.lineWidth = 3; c.shadowColor = '#000'; c.shadowBlur = 8;
     c.beginPath(); c.arc(p[0], p[1], 34 - 20 * k, 0, Math.PI * 2); c.stroke(); c.restore();
   }
@@ -17480,6 +17627,8 @@ function hud(c, t) {
     const cw = 600 * f.maxCe / 200;
     if (f.maxCe > 0) bar(c, left ? x : x + 600 - cw, 116, cw, 10, f.ce / f.maxCe, '#4fa8ff', 'rgba(255,255,255,.08)', !left);
     const chips = [];
+    if(f.act?.name==='atk'&&f.act.exposed)chips.push(['收招','#ffc081']);
+    else if(G.time<f.blockCue&&!f.ai)chips.push(['被挡','#ffd394']);
     if (f.act?.pauseHold) chips.push([`蓄力暂存 · 按住 ${G.mode==='local'&&f===G.E?(f.act.name==='cpierce'?'2':'4'):f.act.name==='cpierce'?'K':'U'} 继续`, '#c8dce9']);
     if(f.who==='kenjaku'&&f.orbs&&!f.ko)chips.push(['咒灵 '+f.orbs+'/3','#d5baff']);
     if (f.act && f.act.name === 'kuzu' && !f.act.fired) chips.push([`涡 · 蓄力 ${Math.round(uzuK(f.act) * 100)}%`, '#b48cff']);
@@ -17493,7 +17642,7 @@ function hud(c, t) {
     if (f.who === 'mahito') chips.push(f.distortT > 0 ? [`遍杀即灵体 ${f.distortT.toFixed(1)}s · 三段尾击 · 黑闪破甲`, '#cfe0ef'] : f.distortPending||f.act?.name==='mdistort'?['濒死觉醒 · 灵魂重塑','#adddec']:f.distortUsed ? ['遍杀即灵体 已用', '#888'] : ['濒死觉醒 · 体力 ≤ 35%', '#8a98a8']);
     if (f.twistT > 0 && !f.ko) chips.push(['灵魂被改造 · 变慢', '#cfe0ef']);
     if (f.who === 'kashimo') chips.push(f.amberT > 0 ? [`幻兽琥珀 ${f.amberT.toFixed(1)}s`, '#bff6ff'] : f.amberUsed ? ['幻兽琥珀 已用', '#888'] : ['幻兽琥珀 可用（I）', '#7fe3f0']);
-    if (f.charge > 0) chips.push([`电荷 ×${f.charge}`, '#7fe3f0']);
+    if (f.charge > 0) chips.push([`电荷 ×${f.charge} · ${remainingTenths(f.chargeT)}秒`, '#7fe3f0']);
     if (G.time < (f.confUntil || 0) && !f.ko) chips.push([`${confiscated(f)} ${remainingTenths(f.confUntil - G.time)}s${hgCanReview(f)?' · '+(G.mode==='local'&&f===G.E?'5':'I')+'复核':''}`, '#d8c48a']);
     if (f.who === 'higuruma') chips.push(f.swordT > 0 ? [`处刑人之剑 ${remainingTenths(f.swordT)}s`, '#fff2c0'] : [`罪状 ${shownHarm(hgScore(f))}${f.hgBlock?' · 挡':''}${f.hgBreak?' · 断':''}`, '#a89a70']);
     if(f.heat>0&&!f.ko)chips.push(['积热 '+f.heat+'/3 · '+Math.ceil(f.heatT)+'s','#ffb05c']);
@@ -18568,7 +18717,7 @@ function practiceFlashEnd(f,a) {
   else if(q.np===0){L.flash={text:'出拳后、命中前，再补按一次 J 练习黑闪。',tone:'wait'};}
   else{
     L.tries++;
-    if(q.np>1)L.flash={text:'判定前重复补按 · 这次没有触发黑闪',tone:'repeat'};
+    if(a.mashed)L.flash={text:'连按过密 · 等红圈再补按一次',tone:'repeat'};else if(q.np>1)L.flash={text:'判定前重复补按 · 这次没有触发黑闪',tone:'repeat'};
     else if(!q.timed)L.flash={text:`补按偏早约 ${Math.max(0,Math.round((q.window-q.pt)*1000))} 毫秒 · 稍晚一点再按`,tone:'early'};
     else if(q.contact==='clean'){L.success++;L.flash={text:f.who==='yuji'?'黑闪命中 · 补按 '+Math.round(q.pt*1000)+' 毫秒':'黑闪命中 · 这次节奏正确',tone:'success'};}
     else L.flash={text:q.contact==='reduced'?'时机正确 · 对方防御或减伤，未计手动成功':q.contact==='blocked'?'时机正确 · 被无下限拦截，未计手动成功':'时机正确 · 本次没有命中，未计手动成功',tone:'miss'};
@@ -18850,7 +18999,8 @@ function fillMoves() {
   const P = G.P, box = $('moves'); box.textContent = ''; if (!P) return;
   const add = (k, v, cls) => { if (cls) { const d = document.createElement('div'); d.className = cls; d.textContent = v; box.appendChild(d); return; } const b = document.createElement('b'); b.textContent = k; const sp = document.createElement('span'); sp.textContent = v; box.append(b, sp); };
   add('J', P.who === 'yuta' ? '刀术三连' : P.who === 'geto' ? '游云三连' : P.who === 'kashimo' ? '如意三连' : P.who === 'higuruma' ? '法槌三连' : '体术三连');
-  for (const sl of ['K', 'L', 'U', 'I']) { const t = techView(P, sl); if (t) add(sl, `${t.name}${t.ce ? `（${t.ce} 咒力）` : ''}`); }
+  for (const sl of ['K', 'L', 'U', 'I']) { const t = techView(P, sl) && skillStatus(P,sl); if (t) add(sl, `${t.name}${t.ce ? `（${t.ce} 咒力）` : ''}`); }
+  add('近战','命中再追击。前两击被挡，按住防御可停下后续连击。打满三击被挡或打空，收招会慢一些。');
   if(P.who==='toji')add('O','天与暴君 · 满值主动18秒，半血自动15秒，每局共用一次');
   if(P.who==='geto')add('O','百鬼夜行 · 每局一次，消耗2000只，持续15秒');
   if (P.who === 'yuta') add('O','完全显现 · 每局一次，回复 40 咒力，20 秒回气加快、模仿半耗、强化里香与纯爱');
@@ -18950,7 +19100,7 @@ if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(cv);
 /* ================= 触屏按钮的实时状态 ================= */
 const PADB = {};
 document.querySelectorAll('#pad .pr [data-k]').forEach(b => { const hint = document.createElement('span'); hint.className = 'reason'; hint.setAttribute('aria-hidden','true'); b.appendChild(hint); PADB[b.dataset.k] = {b, ic:b.querySelector('.ic'), cost:b.querySelector('.cost'), cd:b.querySelector('.cd'), hint, key:''}; });
-const shortName = (slot, n, act) => { if(n==='天与暴君')return '暴君';if(n==='百鬼夜行')return '夜行'; if (n === '高输出放出') return '放出'; if (n === '完全显现') return '显现'; if (n === '六眼解放') return '解放'; if (n === '完全受肉') return '受肉'; if (n === '世界斩') return '世界斩'; if (n === '强化解') return '强解'; if (n === '强化捌') return '强捌'; if (n === '三重疾苦') return '领域'; if (n === '虫之铠') return '虫甲'; if (n === '液态金属') return '金属'; if (n === '玉犬 · 影') return '玉犬'; if (n === '重新展开') return '重展'; if (n === '处刑人之剑') return '处刑'; if (n === '诛伏赐死') return '领域'; if (n === '赤鳞跃动 · 载') return '赤鳞'; if (n === '百敛 · 穿血') return '穿血'; if (n === '法槌 · 巨大化') return '巨槌'; if (n === '法槌 · 投掷') return '投槌'; if (n === '无为转变') return '触碰'; if (n === '自闭圆顿裹') return '领域'; if (n === '嵌合暗翳庭') return '领域'; if (n === '玉犬 · 浑') return '玉犬'; if (n === '脱兔 · 潜影') return '脱兔'; if (n === '血刃 · 刈祓') return '血刃'; if (n === '全力一拳') return '重拳'; if (n === '突进踢') return '飞踢'; if (n === '幻兽琥珀') return '琥珀'; if (slot === 'I' && act === 'domain') return '领域'; const s = n.split('·').pop().trim(); return s.replace('（自创）', ''); };
+const shortName = (slot, n, act) => { if(n==='0.2秒无量空处')return '瞬域';if(n==='天与暴君')return '暴君';if(n==='百鬼夜行')return '夜行'; if (n === '高输出放出') return '放出'; if (n === '完全显现') return '显现'; if (n === '六眼解放') return '解放'; if (n === '完全受肉') return '受肉'; if (n === '世界斩') return '世界斩'; if (n === '强化解') return '强解'; if (n === '强化捌') return '强捌'; if (n === '三重疾苦') return '领域'; if (n === '虫之铠') return '虫甲'; if (n === '液态金属') return '金属'; if (n === '玉犬 · 影') return '玉犬'; if (n === '重新展开') return '重展'; if (n === '处刑人之剑') return '处刑'; if (n === '诛伏赐死') return '领域'; if (n === '赤鳞跃动 · 载') return '赤鳞'; if (n === '百敛 · 穿血') return '穿血'; if (n === '法槌 · 巨大化') return '巨槌'; if (n === '法槌 · 投掷') return '投槌'; if (n === '无为转变') return '触碰'; if (n === '自闭圆顿裹') return '领域'; if (n === '嵌合暗翳庭') return '领域'; if (n === '玉犬 · 浑') return '玉犬'; if (n === '脱兔 · 潜影') return '脱兔'; if (n === '血刃 · 刈祓') return '血刃'; if (n === '全力一拳') return '重拳'; if (n === '突进踢') return '飞踢'; if (n === '幻兽琥珀') return '琥珀'; if (slot === 'I' && act === 'domain') return '领域'; const s = n.split('·').pop().trim(); return s.replace('（自创）', ''); };
 function padState(P, k) {
   if (k === 'KeyJ') return {name:P.who === 'yuta' ? '斩' : '拳',ce:0,cd:0,cdT:0,off:false,reason:''};
   if(k==='ShiftLeft'&&P.who==='toji'){
