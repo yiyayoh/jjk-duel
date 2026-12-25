@@ -236,45 +236,53 @@ html.nos,html.nos body{overflow:hidden}
 .arena.land .pad{display:block;position:absolute;inset:0;pointer-events:none;z-index:4}
 .arena.land .pad .pg{display:grid;position:absolute;gap:8px;grid-template-columns:repeat(3,54px);grid-auto-rows:54px}
 .arena.land .pad .pl{left:10px;bottom:12px;grid-template-areas:". w sh" "a s d"}
-.arena.land .pad .pr{display:block;right:4px;bottom:4px;width:calc(330px * var(--ui, 1));height:calc(300px * var(--ui, 1))}
-/* 圆形水墨按钮：大攻击键在右下，术式沿弧线排开，奥义大一号，领域在外圈，冲在最左 */
+.arena.land .pad .pr{display:block;right:2px;bottom:2px;width:calc(292px * var(--ui, 1));height:calc(266px * var(--ui, 1))}
+/* 圆形水墨按钮：半透明减遮挡，大攻击键在右下，术式沿弧线紧凑排开，奥义大一号，领域在外圈，冲在最左 */
 .arena.land .pad .pr button{position:absolute;width:calc(var(--sz) * var(--ui, 1));height:calc(var(--sz) * var(--ui, 1));right:calc(var(--r) * var(--ui, 1));bottom:calc(var(--b) * var(--ui, 1));
-  border-radius:50%;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 35%, #3b3036 0%, #1c1418 60%, #0b0809 100%);
-  border:calc(3px * var(--ui, 1)) solid #8a2424;box-shadow:0 0 0 2px rgba(0,0,0,.65), inset 0 0 0 2px rgba(255,235,210,.08), inset 0 -8px 14px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.55);
-  color:#f3e6d0;font-family:var(--f-brush);transition:transform .06s}
+  border-radius:50%;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;opacity:.84;
+  background:radial-gradient(circle at 50% 35%, rgba(59,48,54,.76) 0%, rgba(28,20,24,.82) 60%, rgba(11,8,9,.88) 100%);
+  border:calc(2.5px * var(--ui, 1)) solid rgba(138,36,36,.88);box-shadow:0 0 0 1.5px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,235,210,.08), inset 0 -6px 12px rgba(0,0,0,.42), 0 3px 10px rgba(0,0,0,.45);
+  color:#f3e6d0;font-family:var(--f-brush);transition:transform .06s,opacity .1s}
+.arena.land .pad .pr button:active,.arena.land .pad .pr button.charging{opacity:1}
 .arena.land .pad .pr button:active{transform:scale(.93);border-color:#d04a3a}
-.arena.land .pad [data-k=KeyJ]{--sz:104px;--r:16px;--b:16px;border-color:#a8742a;background:radial-gradient(circle at 50% 35%, #5a4426 0%, #2a1c10 62%, #120b06 100%)}
-.arena.land .pad [data-k=KeyK]{--sz:62px;--r:165px;--b:61px}
-.arena.land .pad [data-k=KeyL]{--sz:62px;--r:129px;--b:129px}
-.arena.land .pad [data-k=KeyU]{--sz:80px;--r:40px;--b:164px;border-color:#c9a227;box-shadow:0 0 0 2px rgba(0,0,0,.65), 0 0 0 calc(5px * var(--ui, 1)) rgba(201,162,39,.35), inset 0 -8px 14px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.55)}
-.arena.land .pad [data-k=KeyI]{--sz:64px;--r:169px;--b:225px;border-color:#5a3aa0}
-.arena.land .pad [data-k=KeyO]{--sz:58px;--r:246px;--b:168px;border-color:#6fd3ff;background:radial-gradient(circle at 50% 35%, #1d3954 0%, #101d30 62%, #080d18 100%)}
-.pad [data-k=KeyO][hidden]{display:none}
-.arena.land .pad [data-k=ShiftLeft]{--sz:56px;--r:270px;--b:88px;border-color:#3a5a7a}
+.arena.land .pad .pr button.charge-ready{transform:scale(1.06);box-shadow:0 0 0 2px rgba(0,0,0,.6), 0 0 calc(16px * var(--ui, 1)) var(--cc, #7fd8ff)}
+.arena.land .pad [data-k=KeyJ]{--sz:92px;--r:12px;--b:12px;border-color:rgba(168,116,42,.92);background:radial-gradient(circle at 50% 35%, rgba(90,68,38,.78) 0%, rgba(42,28,16,.84) 62%, rgba(18,11,6,.9) 100%)}
+.arena.land .pad [data-k=KeyK]{--sz:56px;--r:138px;--b:48px}
+.arena.land .pad [data-k=KeyL]{--sz:56px;--r:108px;--b:112px}
+.arena.land .pad [data-k=KeyU]{--sz:72px;--r:28px;--b:140px;border-color:rgba(201,162,39,.94);box-shadow:0 0 0 1.5px rgba(0,0,0,.55), 0 0 0 calc(4px * var(--ui, 1)) rgba(201,162,39,.3), inset 0 -6px 12px rgba(0,0,0,.42), 0 3px 10px rgba(0,0,0,.45)}
+.arena.land .pad [data-k=KeyI]{--sz:58px;--r:140px;--b:196px;border-color:rgba(90,58,160,.92)}
+.arena.land .pad [data-k=KeyO]{--sz:52px;--r:210px;--b:146px;border-color:rgba(111,211,255,.92);background:radial-gradient(circle at 50% 35%, rgba(29,57,84,.78) 0%, rgba(16,29,48,.84) 62%, rgba(8,13,24,.9) 100%)}
+.arena.land .pad .pr [data-k=KeyO][hidden],.pad [data-k=KeyO][hidden]{display:none}
+.arena.land .pad [data-k=ShiftLeft]{--sz:50px;--r:226px;--b:72px;border-color:rgba(58,90,122,.9)}
 .pad button small{font:600 11px var(--f-body);opacity:.65;margin-right:3px}
-.pad button .cost,.pad button .cd{display:none}
+.pad button .cost,.pad button .cd,.pad button .chg{display:none}
 .arena.land .pad .pr button small{display:none}
-.arena.land .pad .pr .ic{font-size:calc(28px * var(--ui, 1));line-height:1;text-shadow:0 2px 0 #000, 0 0 8px rgba(255,90,60,.35);position:relative;z-index:1}
-.arena.land .pad .pr .ic.l2{font-size:calc(22px * var(--ui, 1))}
-.arena.land .pad .pr .ic.l3{font-size:calc(16px * var(--ui, 1))}
-.arena.land .pad [data-k=KeyJ] .ic{font-size:calc(52px * var(--ui, 1));color:#f2c94c}
-.arena.land .pad [data-k=KeyU] .ic{font-size:calc(32px * var(--ui, 1));color:#ffe9a8}
-.arena.land .pad .pr .cost{display:block;position:absolute;left:0;right:0;bottom:calc(5px * var(--ui, 1));font:700 calc(10px * var(--ui, 1)) var(--f-body);color:#9fd0ff;z-index:1}
-.arena.land .pad .pr .cd{position:absolute;inset:0;border-radius:50%;z-index:2;align-items:center;justify-content:center;font:900 calc(26px * var(--ui, 1)) var(--f-body);font-style:normal;color:#fff;text-shadow:0 2px 0 #000;
+.arena.land .pad .pr .ic{font-size:calc(25px * var(--ui, 1));line-height:1;text-shadow:0 2px 0 #000, 0 0 8px rgba(255,90,60,.35);position:relative;z-index:1}
+.arena.land .pad .pr .ic.l2{font-size:calc(19px * var(--ui, 1))}
+.arena.land .pad .pr .ic.l3{font-size:calc(14px * var(--ui, 1))}
+.arena.land .pad [data-k=KeyJ] .ic{font-size:calc(46px * var(--ui, 1));color:#f2c94c}
+.arena.land .pad [data-k=KeyU] .ic{font-size:calc(28px * var(--ui, 1));color:#ffe9a8}
+.arena.land .pad .pr .cost{display:block;position:absolute;left:0;right:0;bottom:calc(4px * var(--ui, 1));font:700 calc(9.5px * var(--ui, 1)) var(--f-body);color:#9fd0ff;z-index:1}
+.arena.land .pad .pr .cd{position:absolute;inset:0;border-radius:50%;z-index:2;align-items:center;justify-content:center;font:900 calc(23px * var(--ui, 1)) var(--f-body);font-style:normal;color:#fff;text-shadow:0 2px 0 #000;
   background:conic-gradient(rgba(0,0,0,.72) calc(var(--p, 0) * 360deg), rgba(0,0,0,.15) 0)}
 .arena.land .pad .pr .cd.on{display:flex}
+.arena.land .pad .pr .chg{position:absolute;inset:0;border-radius:50%;z-index:4;pointer-events:none;
+  background:conic-gradient(var(--cc, #7fd8ff) calc(var(--cp, 0) * 360deg), rgba(255,255,255,.12) 0);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 5px * var(--ui, 1)), #000 calc(100% - 4.2px * var(--ui, 1)));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 5px * var(--ui, 1)), #000 calc(100% - 4.2px * var(--ui, 1)))}
+.arena.land .pad .pr .chg.on{display:block}
+.arena.land .pad .pr .chg.ready{background:conic-gradient(#fff 0 360deg)}
 .pad .pr .reason{display:block;font:600 10px var(--f-body);color:#ffb39c;white-space:nowrap;pointer-events:none}
-.arena.land .pad .pr .reason{position:absolute;left:1px;right:1px;bottom:calc(3px * var(--ui, 1));z-index:3;font-size:calc(10px * var(--ui, 1));line-height:1.1;overflow:hidden;text-overflow:ellipsis}
-.arena.land .pad .pr .cost{top:calc(4px * var(--ui, 1));bottom:auto}
-.arena.land .pad .pr button.off .ic{opacity:.35}
-.arena.land .pad .pr button.off{border-color:#3a3a42}
+.arena.land .pad .pr .reason{position:absolute;left:1px;right:1px;bottom:calc(3px * var(--ui, 1));z-index:3;font-size:calc(9.5px * var(--ui, 1));line-height:1.1;overflow:hidden;text-overflow:ellipsis}
+.arena.land .pad .pr .cost{top:calc(3px * var(--ui, 1));bottom:auto}
+.arena.land .pad .pr button.off{opacity:.68;border-color:rgba(58,58,66,.85)}
+.arena.land .pad .pr button.off .ic{opacity:.38}
 .stick{display:none}
 .arena.land .pad .pl{display:none}
-.arena.land[data-st=fight] .stick{display:block;position:absolute;left:0;bottom:0;width:42%;height:78%;pointer-events:auto;touch-action:none}
+.arena.land[data-st=fight] .stick{display:block;position:absolute;left:0;bottom:0;width:40%;height:74%;pointer-events:auto;touch-action:none}
 .stick i{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
-.stick .sb{width:calc(140px * var(--ui, 1));height:calc(140px * var(--ui, 1));border:3px solid rgba(138,36,36,.55);background:radial-gradient(circle, rgba(30,20,24,.15) 40%, rgba(30,20,24,.5) 100%);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
-.stick .sk{width:calc(62px * var(--ui, 1));height:calc(62px * var(--ui, 1));background:radial-gradient(circle at 50% 35%, #fff7e8 0%, #e8d2b0 55%, #a88a60 100%);border:2px solid rgba(0,0,0,.6);box-shadow:0 0 14px rgba(255,230,180,.5)}
+.stick .sb{width:calc(126px * var(--ui, 1));height:calc(126px * var(--ui, 1));border:2.5px solid rgba(138,36,36,.45);background:radial-gradient(circle, rgba(30,20,24,.1) 40%, rgba(30,20,24,.38) 100%);box-shadow:0 0 0 1.5px rgba(0,0,0,.28)}
+.stick .sk{width:calc(54px * var(--ui, 1));height:calc(54px * var(--ui, 1));background:radial-gradient(circle at 50% 35%, rgba(255,247,232,.88) 0%, rgba(232,210,176,.85) 55%, rgba(168,138,96,.88) 100%);border:2px solid rgba(0,0,0,.55);box-shadow:0 0 12px rgba(255,230,180,.42)}
 .stick.on .sb{border-color:rgba(208,74,58,.8)}
 .stick.on .sk{box-shadow:0 0 22px rgba(255,200,120,.9)}
 .arena.land .pad .pt{display:flex;flex-direction:column;top:8px;right:6px;gap:6px}
@@ -10034,15 +10042,23 @@ const YukiArt=(()=>{
   if(G.scene||G.cutin)return;
   const {key,t}=f.tsPanel,im=YUKI_ART.imgs[key],punch=key==='K',left=f===G.P;
   if(!im.naturalWidth)return;
-  const z=IS_TOUCH&&arena.classList.contains('land')?.72:1;
-  c.save();c.globalAlpha*=clamp(Math.min(t/.08,(1-t)/.18),0,1);
-  c.translate((left?18:1582-620*z)+(RM?0:(left?-1:1)*70*Math.max(0,1-t*7)),156);c.scale(z,z);
+  const W=620,H=282,B=panelBox(left,W,H);
+  const fin=Math.min(1,(t+.04)/.08),fout=Math.min(1,(1-t)/.18);
+  const slide=RM?0:(left?-1:1)*70*Math.max(0,1-t*7)*B.sc;
+  const zm=RM?1:1.01+clamp(t,0,1)*.04;
+  c.save();c.globalAlpha*=clamp(Math.min(fin,fout),0,1);
+  c.translate(B.x+slide,B.y);c.scale(B.sc,B.sc);
   const mask=new Path2D('M0 16L620 0L588 269L0 282Z');
-  c.clip(mask);if(punch)c.drawImage(im,0,-8,620,349);
-  else{
-   c.drawImage(im,0,-15,620,349);
+  c.clip(mask);
+  if(punch){
+   const dw=620*zm,dh=349*zm;
+   c.drawImage(im,(620-dw)*.5,-8+(349-dh)*.35,dw,dh);
+  }else{
+   const dw=620*zm,dh=349*zm;
+   c.drawImage(im,(620-dw)*.5,-15+(349-dh)*.35,dw,dh);
    c.fillStyle='#101426c9';c.fillRect(0,0,620,282);
-   c.drawImage(im,56,1,500,281);
+   const iw=500*zm,ih=281*zm;
+   c.drawImage(im,56+(500-iw)*.5,1+(281-ih)*.5,iw,ih);
   }
   c.strokeStyle='#ffdb82';c.lineWidth=6;c.stroke(mask);
   c.fillStyle='#130f1fe8';c.fillRect(0,211,244,72);
@@ -10169,11 +10185,16 @@ const YorozuArt=(()=>{
   if(G.cutin||G.scene)return;
   const {key,t}=f.yPanel,im=YOROZU_ART.imgs[key],left=f===G.P;
   if(!im.naturalWidth)return;
-  const small=IS_TOUCH&&arena.classList.contains('land'),z=small?.72:1;
-  c.save();c.globalAlpha*=clamp(Math.min(t/.08,(1-t)/.17),0,1);
-  c.translate((left?18:1582-608*z)+(RM?0:(left?-1:1)*80*Math.max(0,1-t*6)),162);c.scale(z,z);
+  const W=608,H=280,B=panelBox(left,W,H);
+  const fin=Math.min(1,(t+.04)/.08),fout=Math.min(1,(1-t)/.17);
+  const slide=RM?0:(left?-1:1)*80*Math.max(0,1-t*6)*B.sc;
+  const zm=RM?1:1.01+clamp(t,0,1)*.04;
+  c.save();c.globalAlpha*=clamp(Math.min(fin,fout),0,1);
+  c.translate(B.x+slide,B.y);c.scale(B.sc,B.sc);
   const mask=new Path2D('M0 20L608 0L574 264L0 280Z');
-  c.clip(mask);c.drawImage(im,0,key==='K'?-44:-28,608,342);
+  c.clip(mask);
+  const dw=608*zm,dh=342*zm;
+  c.drawImage(im,(608-dw)*.5,(key==='K'?-44:-28)+(342-dh)*.35,dw,dh);
   c.strokeStyle='#dbfcff';c.lineWidth=6;c.stroke(mask);
   c.fillStyle='#0d0d18df';c.fillRect(0,209,238,70);
   c.fillStyle='#f9fffe';c.font='bold 34px sans-serif';c.textAlign='left';c.textBaseline='middle';
@@ -19243,8 +19264,43 @@ if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(cv);
 
 /* ================= 触屏按钮的实时状态 ================= */
 const PADB = {};
-document.querySelectorAll('#pad .pr [data-k]').forEach(b => { const hint = document.createElement('span'); hint.className = 'reason'; hint.setAttribute('aria-hidden','true'); b.appendChild(hint); PADB[b.dataset.k] = {b, ic:b.querySelector('.ic'), cost:b.querySelector('.cost'), cd:b.querySelector('.cd'), hint, key:''}; });
+document.querySelectorAll('#pad .pr [data-k]').forEach(b => { const hint = document.createElement('span'); hint.className = 'reason'; hint.setAttribute('aria-hidden','true'); const chg = document.createElement('i'); chg.className = 'chg'; chg.setAttribute('aria-hidden','true'); b.append(hint, chg); PADB[b.dataset.k] = {b, ic:b.querySelector('.ic'), cost:b.querySelector('.cost'), cd:b.querySelector('.cd'), chg, hint, key:''}; });
 const shortName = (slot, n, act) => { if(n==='0.2秒无量空处')return '瞬域';if(n==='天与暴君')return '暴君';if(n==='百鬼夜行')return '夜行'; if (n === '高输出放出') return '放出'; if (n === '完全显现') return '显现'; if (n === '六眼解放') return '解放'; if (n === '完全受肉') return '受肉'; if (n === '世界斩') return '世界斩'; if (n === '强化解') return '强解'; if (n === '强化捌') return '强捌'; if (n === '三重疾苦') return '领域'; if (n === '虫之铠') return '虫甲'; if (n === '液态金属') return '金属'; if (n === '玉犬 · 影') return '玉犬'; if (n === '重新展开') return '重展'; if (n === '处刑人之剑') return '处刑'; if (n === '诛伏赐死') return '领域'; if (n === '赤鳞跃动 · 载') return '赤鳞'; if (n === '百敛 · 穿血') return '穿血'; if (n === '法槌 · 巨大化') return '巨槌'; if (n === '法槌 · 投掷') return '投槌'; if (n === '无为转变') return '触碰'; if (n === '自闭圆顿裹') return '领域'; if (n === '嵌合暗翳庭') return '领域'; if (n === '玉犬 · 浑') return '玉犬'; if (n === '脱兔 · 潜影') return '脱兔'; if (n === '血刃 · 刈祓') return '血刃'; if (n === '全力一拳') return '重拳'; if (n === '突进踢') return '飞踢'; if (n === '幻兽琥珀') return '琥珀'; if (slot === 'I' && act === 'domain') return '领域'; const s = n.split('·').pop().trim(); return s.replace('（自创）', ''); };
+function padCharge(P, k) {
+  if (!P || P.ko) return null;
+  const a = P.act;
+  if (P.who === 'gojo' && P.gojoHold && P.gojoHold.code === k && P.gojoHold.t > .05) {
+    const dur = P.gojoHold.slot === 'U' ? .92 : .66;
+    const col = P.gojoHold.slot === 'K' ? '#7fd8ff' : P.gojoHold.slot === 'L' ? '#ff6a5e' : '#d490ff';
+    const p = clamp(P.gojoHold.t / dur, 0, 1);
+    return { p, ready: p >= .95, col };
+  }
+  if (k === 'KeyK' && a && a.name === 'cpierce' && !a.fired) {
+    const et = a.t * (P.scaleT > 0 ? 1.35 : 1);
+    const p = clamp((et - .12) / .88, 0, 1);
+    return { p, ready: p >= .92, col: '#ff4a5e' };
+  }
+  if (k === 'KeyU' && a && a.name === 'kuzu' && !a.fired) {
+    const p = clamp(uzuK(a), 0, 1);
+    return { p: Math.max(p, clamp(a.t / 1.4, 0, .25)), ready: p >= .95, col: '#c89bff' };
+  }
+  if (k === 'KeyK' && P.who === 'dabura' && P.daburaHold && P.daburaHold.t > .04) {
+    const p = clamp(P.daburaHold.t / .30, 0, 1);
+    return { p, ready: p >= .95, col: '#ffd68a' };
+  }
+  if (k === 'KeyU' && P.who === 'megumi' && P.megumiHold && P.megumiHold.t > .04) {
+    const p = clamp(P.megumiHold.t / .28, 0, 1);
+    return { p, ready: p >= .95, col: '#8be8ff' };
+  }
+  if (k === 'KeyK' && P.who === 'yuta' && P.kT && !P.kCycled && !inLove(P)) {
+    const dtMs = performance.now() - P.kT;
+    if (dtMs > 70) {
+      const p = clamp(dtMs / 350, 0, 1);
+      return { p, ready: p >= .95, col: '#c99eff' };
+    }
+  }
+  return null;
+}
 function padState(P, k) {
   if (k === 'KeyJ') return {name:P.who === 'yuta' ? '斩' : '拳',ce:0,cd:0,cdT:0,off:false,reason:''};
   if(k==='ShiftLeft'&&P.who==='toji'){
@@ -19260,14 +19316,19 @@ function updPad() {
   for (const k in PADB) {
     const B = PADB[k];
     if (k === 'KeyO') { B.b.hidden = !(P.who==='toji'||P.who==='geto' || P.who === 'yuta' || P.who === 'gojo' || P.who === 'megumi' || P.who === 'choso' || (P.who === 'sukuna' && !inYorozuDuel()) || (P.who === 'dabura' && !holeStage())); if (B.b.hidden) continue; }
-    const st = padState(P, k), cdOn = st.cdT > .05, doneForm = P.who === 'gojo' ? !!P.unmasked : P.who === 'sukuna' ? !!P.heian : false;
-    const key = `${st.fullName || st.name}|${st.name}|${st.ce}|${st.drain||''}|${doneForm}|${st.off}|${st.reason}|${cdOn ? Math.ceil(st.cdT) + ':' + st.cd.toFixed(2) : ''}`;
+    const st = padState(P, k), cdOn = st.cdT > .05, ch = padCharge(P, k), doneForm = P.who === 'gojo' ? !!P.unmasked : P.who === 'sukuna' ? !!P.heian : false;
+    const chKey = ch ? `${ch.p.toFixed(2)}:${ch.ready?1:0}:${ch.col}` : '';
+    const key = `${st.fullName || st.name}|${st.name}|${st.ce}|${st.drain||''}|${doneForm}|${st.off}|${st.reason}|${cdOn ? Math.ceil(st.cdT) + ':' + st.cd.toFixed(2) : ''}|${chKey}`;
     if (key === B.key) continue; B.key = key;
     B.ic.textContent = st.name; B.ic.className = 'ic' + (st.name.length >= 3 ? ' l3' : st.name.length === 2 ? ' l2' : '');
     B.cost.textContent = st.drain ? (doneForm ? '' : '清空') : (st.ce ? st.ce : ''); B.hint.textContent = skillReasonShort(st);
     B.b.title = (st.fullName || st.name) + (st.drain ? ' · 清空咒力 · ' : ' · 消耗 ' + st.ce + ' · ') + (st.reason || '可使用'); B.b.setAttribute('aria-label',B.b.title); B.b.setAttribute('aria-disabled',String(st.off));
     B.b.classList.toggle('off', st.off);
+    B.b.classList.toggle('charging', !!ch);
+    B.b.classList.toggle('charge-ready', !!(ch && ch.ready));
     B.cd.classList.toggle('on', cdOn); if (cdOn) { B.cd.textContent = Math.ceil(st.cdT); B.cd.style.setProperty('--p', Math.min(1, st.cd).toFixed(3)); }
+    B.chg.classList.toggle('on', !!ch); B.chg.classList.toggle('ready', !!(ch && ch.ready));
+    if (ch) { B.chg.style.setProperty('--cp', ch.p.toFixed(3)); B.chg.style.setProperty('--cc', ch.col); B.b.style.setProperty('--cc', ch.col); }
   }
 }
 /* ================= 全屏 ================= */
