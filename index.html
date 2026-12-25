@@ -403,7 +403,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
           <button type="button" data-mode="story" aria-pressed="false">闯关</button>
           <button type="button" data-mode="cull" aria-pressed="false">死灭回游</button>
         </div>
-        <div class="row"><button class="go" type="button" id="start">开始对决</button><button type="button" id="menuSide" aria-pressed="false">选对手</button><button type="button" id="learnBtn">角色上手试炼</button><button type="button" id="modelOpen">看模型</button></div>
+        <div class="row"><button class="go" type="button" id="start">开始对决</button><button type="button" id="menuSide" aria-pressed="false">选对手</button><button type="button" id="learnBtn">角色上手试炼</button><button type="button" id="modelOpen">看模型</button><button type="button" id="pvOpen" aria-haspopup="dialog">观看宣传片</button></div>
         <p class="menu-summary" id="menuSummary"></p>
         <div class="cull-continue" id="cullContinueRow" hidden><button type="button" id="cullContinue">继续回游</button><p id="cullContinueNote"></p></div>
         </div>
@@ -471,6 +471,37 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
         </div>
       </div>
     </div>
+<style>
+#pvOpen{color:#ffe1aa;border-color:#a48155;background:#271f1c}
+#pvOpen:before{content:"";display:inline-block;border:5px solid transparent;border-left:8px solid currentColor;margin-right:2px}
+#pvOpen:hover{background:#47301e}
+#pvRoom{margin:auto;padding:0;width:min(96vw,1100px,calc((100dvh - 64px)*16/9));max-width:96vw;max-height:98dvh;background:#0f1017;color:white;border:1px solid #645746;border-radius:12px}
+#pvRoom::backdrop{background:#05050bea}
+#pvRoom .pvBar{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;color:#ffe1aa}
+#pvRoom button{padding:5px 12px;font-size:14px}
+#pvRoom video{display:block;width:100%;aspect-ratio:16/9;background:black;touch-action:auto}
+#pvRoom a{color:#ffe1aa}
+</style>
+<dialog id="pvRoom" aria-label="咒术对决宣传片">
+ <div class="pvBar"><strong>咒术对决 · 领域展开</strong><button type="button" autofocus>关闭 ×</button></div>
+ <video controls playsinline preload="none" aria-label="领域展开宣传片"></video>
+ <p hidden>播放失败，<a href="trailer.mp4" target="_blank" rel="noopener">单独打开宣传片</a></p>
+</dialog>
+<script>
+(()=>{
+ const room=document.getElementById('pvRoom'),video=room.querySelector('video'),error=room.querySelector('p');
+ document.getElementById('pvOpen').onclick=()=>{
+   error.hidden=true;
+   room.showModal();
+   video.src='trailer.mp4';
+   video.play().catch(()=>{if(video.error)error.hidden=false});
+ };
+ video.onerror=()=>{error.hidden=false};
+ room.querySelector('button').onclick=()=>room.close();
+ room.onkeydown=room.onkeyup=e=>e.stopPropagation();
+ room.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
+})();
+</script>
 <dialog id="modelRoom" aria-labelledby="modelName">
   <div class="roomArt">
     <canvas id="modelCanvas" width="900" height="900" aria-label="拖动以旋转立体角色"></canvas>
