@@ -127,7 +127,28 @@ canvas{display:block;width:100%;height:100%}
 .info section.j h3{color:#d8c48a}
 .pick.v[aria-pressed="true"]{border-color:#ff8a4a;box-shadow:inset 0 0 0 1px #ff8a4a}
 .info section.v h3{color:#ff8a4a}
-#resAdvice{padding:12px 14px;border:1px solid #705f42;border-radius:4px;background:rgba(255,215,140,.06);color:#f2deb8;text-align:left;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+#resAdvice{padding:10px 14px;border:1px solid #705f42;border-radius:4px;background:rgba(255,215,140,.06);color:#f2deb8;text-align:left;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+#resAdvice.win{border-color:#496b59;background:rgba(120,220,170,.07);color:#d8f2e2}
+#result{align-items:flex-start}
+#result .panel{margin:auto}
+.res-board{display:flex;flex-direction:column;gap:8px;width:100%;max-width:620px;margin:2px auto 0}
+.res-board[hidden]{display:none}
+.res-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.res-card{border:1px solid var(--line);background:rgba(16,20,30,.72);border-radius:4px;padding:7px 8px;text-align:center}
+.res-card small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.res-card b{display:block;font-size:18px;color:#ffe9a8;margin-top:3px;line-height:1.2}
+.res-card em{display:block;font-style:normal;font-size:11px;color:#9fc7e8;margin-top:2px}
+.res-moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.res-move{border:1px solid var(--line);background:rgba(14,18,27,.68);border-radius:4px;padding:6px 10px;text-align:left;font-size:12px;line-height:1.45;color:var(--fg)}
+.res-move small{display:block;font-size:11px;color:var(--muted)}
+.res-move strong{color:#ffe2a0;font-weight:700}
+.res-move.threat strong{color:#ff9e94}
+.arena.land .res-grid{gap:4px}
+.arena.land .res-card{padding:4px 5px}
+.arena.land .res-card b{font-size:15px}
+.arena.land .res-move{padding:4px 8px;font-size:11px}
+.arena.land #resAdvice{padding:7px 10px;font-size:12px;line-height:1.45}
+@media(max-width:520px){.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.res-moves{grid-template-columns:1fr}}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* 角色试炼：竖屏目标在舞台外；横屏只留一条当前提示 */
 .lesson{border:1px solid #41544c;border-radius:4px;background:#101a17;padding:9px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -167,7 +188,7 @@ canvas{display:block;width:100%;height:100%}
 #story .panel,#intro .panel{margin:auto}
 .lv.if i{color:#ffb0a0}
 .intro{display:flex;flex-direction:column;gap:10px}
-.moves{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;max-width:640px;margin:0 auto;text-align:left}
+.moves{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px;line-height:1.45;max-width:660px;margin:0 auto;text-align:left}
 .moves b{color:var(--gold);white-space:nowrap;font-weight:700}
 .moves span{color:var(--fg)}
 .moves .tip{grid-column:1/-1;color:#ffd0a0;font-size:13px;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
@@ -179,7 +200,23 @@ canvas{display:block;width:100%;height:100%}
 .ipicks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .ipicks button b{font-weight:400}
 .ipicks button.canon::after{content:' · 原作';font-size:11px;color:var(--muted)}
-.arena[data-mode="story"] .row.opp.who,.arena[data-mode="cull"] .row.opp.who{display:none}
+.arena[data-mode="story"] .row.opp.who,.arena[data-mode="cull"] .row.opp.who,.arena[data-mode="challenge"] .row.opp.who{display:none}
+.arena[data-mode="challenge"] .pick{position:relative}
+.arena[data-mode="challenge"] .pick[data-chal]::after{content:attr(data-chal);position:absolute;top:5px;right:7px;font:700 12px var(--f-body);line-height:1;padding:2px 5px;border-radius:3px;background:rgba(20,26,38,.88);border:1px solid #6b9bc7;color:#bfe0ff}
+.arena[data-mode="challenge"] .pick[data-chal-rank="master"]::after{border-color:#e9c46a;color:#ffe69b;background:rgba(46,35,14,.92)}
+.chal-card{border:1px solid #594b2d;background:linear-gradient(180deg,rgba(28,24,16,.86),rgba(16,18,27,.92));border-radius:5px;padding:9px 12px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.chal-card[hidden]{display:none}
+.chal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chal-head strong{font-size:15px;color:#ffe59d}
+.chal-badge{font-size:12px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);background:rgba(10,12,18,.7);white-space:nowrap}
+.chal-badge.clear{border-color:#6b9bc7;color:#bfe0ff}
+.chal-badge.master{border-color:#e9c46a;color:#ffe69b;background:rgba(66,50,18,.75)}
+.chal-rule{margin:0;text-align:left!important;font-size:12.5px;color:#d6e0ee!important;line-height:1.45}
+.chal-goal{margin:0;text-align:left!important;font-size:12.5px;color:#f3d285!important;line-height:1.45}
+.arena.land .chal-card{padding:6px 9px;gap:2px}
+.arena.land .chal-head strong{font-size:13px}
+.arena.land .chal-rule,.arena.land .chal-goal{font-size:11.5px;line-height:1.35}
+.arena.land[data-mode="challenge"] .pick[data-chal]::after{top:2px;right:3px;font-size:10px;padding:1px 3px}
 .rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .rules[hidden]{display:none}
 .rules button{max-width:220px;text-align:left;font-size:13px;line-height:1.4}
@@ -282,6 +319,8 @@ html.nos,html.nos body{overflow:hidden}
 .arena.land[data-st=fight] .stick{display:block;position:absolute;left:0;bottom:0;width:40%;height:74%;pointer-events:auto;touch-action:none}
 .stick i{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
 .stick .sb{width:calc(126px * var(--ui, 1));height:calc(126px * var(--ui, 1));border:2.5px solid rgba(138,36,36,.45);background:radial-gradient(circle, rgba(30,20,24,.1) 40%, rgba(30,20,24,.38) 100%);box-shadow:0 0 0 1.5px rgba(0,0,0,.28)}
+.stick .sb::after{content:'防';position:absolute;left:50%;bottom:calc(6px * var(--ui, 1));transform:translateX(-50%);font:700 calc(11px * var(--ui, 1)) var(--f-body);color:rgba(235,220,196,.48);letter-spacing:0;pointer-events:none}
+.stick.on .sb::after{color:rgba(255,235,190,.82)}
 .stick .sk{width:calc(54px * var(--ui, 1));height:calc(54px * var(--ui, 1));background:radial-gradient(circle at 50% 35%, rgba(255,247,232,.88) 0%, rgba(232,210,176,.85) 55%, rgba(168,138,96,.88) 100%);border:2px solid rgba(0,0,0,.55);box-shadow:0 0 12px rgba(255,230,180,.42)}
 .stick.on .sb{border-color:rgba(208,74,58,.8)}
 .stick.on .sk{box-shadow:0 0 22px rgba(255,200,120,.9)}
@@ -410,8 +449,9 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
           <button type="button" data-mode="local" aria-pressed="false">本地双人</button>
           <button type="button" data-mode="story" aria-pressed="false">闯关</button>
           <button type="button" data-mode="cull" aria-pressed="false">死灭回游</button>
+          <button type="button" data-mode="challenge" aria-pressed="false">角色挑战</button>
         </div>
-        <div class="row"><button class="go" type="button" id="start">开始对决</button><button type="button" id="menuSide" aria-pressed="false">选对手</button><button type="button" id="learnBtn">角色上手试炼</button><button type="button" id="modelOpen">看模型</button><button type="button" id="pvOpen" aria-haspopup="dialog">观看宣传片</button></div>
+        <div class="row"><button class="go" type="button" id="start">开始对决</button><button type="button" id="randPick" title="随机挑选出战角色">随机</button><button type="button" id="menuSide" aria-pressed="false">选对手</button><button type="button" id="learnBtn">角色上手试炼</button><button type="button" id="modelOpen">看模型</button><button type="button" id="pvOpen" aria-haspopup="dialog">观看宣传片</button></div>
         <p class="menu-summary" id="menuSummary"></p>
         <div class="cull-continue" id="cullContinueRow" hidden><button type="button" id="cullContinue">继续回游</button><p id="cullContinueNote"></p></div>
         </div>
@@ -437,6 +477,11 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
           <button class="pick d" type="button" data-char="dabura" aria-pressed="false"><b style="color:#ffe0a0">达布拉</b><span>《咒术回战≡》里外星种族西姆利亚人的王、最强战士。术式「光」，领域展开 · 暗与光的异界。</span></button>
         </div>
         <p class="menu-pick-note" id="menuPickNote"></p>
+        <div class="chal-card" id="chalCard" hidden>
+          <div class="chal-head"><strong id="chalTitle"></strong><span class="chal-badge" id="chalBadge"></span></div>
+          <p class="chal-rule" id="chalRule"></p>
+          <p class="chal-goal" id="chalGoal"></p>
+        </div>
         <div class="row opp who" role="group" aria-label="对手">
           <span>对手</span>
           <button type="button" data-opp="sukuna" aria-pressed="true">两面宿傩</button>
@@ -475,7 +520,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
         <p class="vowdesc" id="vowDesc"></p>
         <div class="row"><button type="button" id="achBtn">成就 · 图鉴</button></div>
         <p id="localHelp" class="localhelp" hidden><b>一号玩家</b>：WASD 移动/跳跃/防御，Shift 冲刺，J 体术，K / L / U / I 招式。<br><b>二号玩家</b>：方向键移动/跳跃/防御，Enter 冲刺，数字 1 体术，2 / 3 / 4 / 5 对应 K / L / U / I（小键盘同样可用）。Esc 暂停。<br>双方使用玩家体力，无难度与束缚加成；可以选择相同角色。本模式需要电脑键盘。</p>
-        <p class="keys">移动 <kbd>A</kbd><kbd>D</kbd> · 跳 <kbd>W</kbd> · 防御 <kbd>S</kbd> · 冲刺 <kbd>Shift</kbd> · 体术 <kbd>J</kbd> · 术式 <kbd>K</kbd><kbd>L</kbd><kbd>U</kbd> · 领域 <kbd>I</kbd> · 暂停 <kbd>Esc</kbd></p>
+        <p class="keys">移动 <kbd>A</kbd><kbd>D</kbd> · 跳 <kbd>W</kbd> · 防御/见切 <kbd>S</kbd> · 冲刺/受身 <kbd>Shift</kbd> · 体术 <kbd>J</kbd> · 术式 <kbd>K</kbd><kbd>L</kbd><kbd>U</kbd> · 领域 <kbd>I</kbd> · 暂停 <kbd>Esc</kbd> · 支持手柄即插即用</p>
         </div>
       </div>
     </div>
@@ -540,6 +585,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
         <h2 id="resTitle">胜利</h2>
         <p id="resLine"></p>
         <p id="resStats"></p>
+        <div class="res-board" id="resBoard" hidden></div>
         <p id="resAdvice" hidden></p>
         <div class="rules" id="rules" hidden></div>
         <div class="row"><button class="go" type="button" id="nextLv" hidden>下一关</button><button class="go" type="button" id="again">再来一局</button><button type="button" id="back">换角色</button></div>
@@ -599,7 +645,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
             <button type="button" id="tReset">重练并继续（R）</button><button type="button" id="tDomain" aria-describedby="tDomainNote">让对手展开领域</button></div>
           <p class="practice-note" id="tDomainNote"></p>
         </div>
-        <div class="row"><button class="go" type="button" id="resume">继续</button><button type="button" id="quit">返回选角</button></div>
+        <div class="row"><button class="go" type="button" id="resume">继续</button><button type="button" id="restartFight" hidden>重开本局</button><button type="button" id="quit">返回选角</button></div>
       </div>
     </div>
   </div>
@@ -11020,6 +11066,8 @@ const ACH = [
   {id:'ka', name:'雷神', cond:'通关「雷神」', card:['幻兽琥珀', '鹿紫云一与生俱来的术式，只能用一次：肉体被重构，把咒力转成的电相关现象全部显现出来，头发化成角、多出第三只眼；术式结束后肉体崩坏（第 237 话）。']},
   {id:'yr', name:'构筑之极', cond:'通关「浴 · 三重疾苦」', card:['构筑术式', '万以液态金属和虫之铠作战（第 217–218 话），最终构筑真球并展开三重疾苦；宿傩以适应后的魔虚罗破解，万落败（第 219 话）。万视角获胜为游戏 IF。第 218 话可核对官方试读；第 219 话按资料交叉核对。']},
   {id:'all3', name:'全部三星', cond:'闯关所有关卡（不含挑战关）都拿到三星',  card:['八握剑异戒神将魔虚罗', '十种影法术里最强的式神：高大、肌肉发达的人形，四片翅膀从眼窝长出，后脑伸出尾巴状的附肢，头顶悬着八柄的法阵，受到新的刺激时会转动。']},
+  {id:'chal1', name:'特级考核', cond:'完成任意一名角色的专属挑战', card:['特级咒术师', '高专等级划分中最顶端的称号——被认定能够独自颠覆整个国家的存在。将自身术式与体术磨炼到极致的术师，才有资格立于顶点。']},
+  {id:'chalAll', name:'百战宗师', cond:'完成全部 18 名角色的专属挑战', card:['咒术的顶点', '无论天与咒缚、十种影法术、咒灵操术还是无下限，把每一门体系的特性发挥到极致，才能在百战之中掌控节奏。']},
 ];
 const ACH_KEY = 'jjkduel.ach.v1';
 const achGot = () => { try { return JSON.parse(localStorage.getItem(ACH_KEY)) || {}; } catch (e) { return {}; } };
@@ -11049,6 +11097,12 @@ const CULL_RULES = {
   atk:{name:'体术强化', desc:'拳脚伤害 +20%（可叠加）'},
   weak:{name:'削弱对手', desc:'之后的对手体力 -12%（可叠加）'},
   time:{name:'延长期限', desc:'每场限时 +20 秒'},
+  bf:{name:'黑闪共鸣', desc:'黑闪时机放宽，黑闪伤害 +25%（可叠加）'},
+  cd:{name:'极速术式', desc:'所有术式冷却缩减 20%（最多叠 2 层）'},
+  regen:{name:'咒泉涌动', desc:'咒力自然回复 +45%（无咒力角色移速 +10%）'},
+  vamp:{name:'反转汲取', desc:'造成伤害的 12% 转化为体力回复（可叠加）'},
+  techBreak:{name:'受身反击', desc:'主动受身冷却 -1.5 秒，受身后回 25 咒力并短暂加速'},
+  guardRef:{name:'铁壁防反', desc:'成功格挡回复 14 咒力，并对近身攻击者施加额外硬直'},
 };
 const CULL_KEY = 'jjkduel.cull.v1';
 const cullBest = () => { try { return +(localStorage.getItem(CULL_KEY) || 0); } catch (e) { return 0; } };
@@ -11111,19 +11165,130 @@ function continueCullRun() {
 function cullNew() { G.cull = {round:1, pts:0, rules:{}, hp:null, nextRule:10, last:null, phase:'fight', choices:[]}; }
 function cullMul(att, src) {
   if (G.mode !== 'cull' || att !== G.P || !G.cull) return 1;
-  const R = G.cull.rules; return isTechSrc(src) ? 1 + .15 * (R.tech || 0) : 1 + .2 * (R.atk || 0);
+  const R = G.cull.rules;
+  const base = isTechSrc(src) ? 1 + .15 * (R.tech || 0) : 1 + .2 * (R.atk || 0);
+  return base * (src === 'bf' ? 1 + .25 * (R.bf || 0) : 1);
 }
-function cullPickOpp() { const pool = ['sukuna', 'gojo', 'yuta', 'mahoraga', 'yujiM', 'dabura', 'toji', 'geto', 'yuki', 'kenjaku', 'kashimo', 'mahito', 'megumi', 'yuji', 'jogo', 'choso', 'higuruma', 'yorozu'].filter(w => w !== G.pick && w !== G.cull.last); return pool[Math.floor(rand() * pool.length)]; }
+const CULL_BOSS_POOL = ['sukuna', 'gojo', 'yuta', 'mahoraga', 'yujiM', 'dabura', 'kenjaku', 'yuki'];
+function cullPickOpp() {
+  const isBoss = G.cull && G.cull.round % 3 === 0;
+  const src = isBoss ? CULL_BOSS_POOL : ['sukuna', 'gojo', 'yuta', 'mahoraga', 'yujiM', 'dabura', 'toji', 'geto', 'yuki', 'kenjaku', 'kashimo', 'mahito', 'megumi', 'yuji', 'jogo', 'choso', 'higuruma', 'yorozu'];
+  const pool = src.filter(w => w !== G.pick && w !== G.cull.last);
+  return pool[Math.floor(rand() * pool.length)];
+}
 function cullStart(resume=false) {
-  const C = G.cull; G.opp = resume?C.last:cullPickOpp(); C.last = G.opp; startGame();
+  const C = G.cull, isBossRound = C.round % 3 === 0; G.opp = resume?C.last:cullPickOpp(); C.last = G.opp; startGame();
   const R = C.rules, E = G.E, P = G.P;
-  const m = (1 + .08 * (C.round - 1)) * Math.max(.5, 1 - .12 * (R.weak || 0)) * (G.opp === 'sukuna' ? CHAR.sukuna.php / CHAR.sukuna.hp : 1);   // 连战里宿傩不当 Boss
+  const m = (1 + .08 * (C.round - 1)) * (isBossRound ? 1.12 : 1) * Math.max(.5, 1 - .12 * (R.weak || 0)) * (G.opp === 'sukuna' ? CHAR.sukuna.php / CHAR.sukuna.hp : 1);   // 连战里宿傩不当 Boss；每 3 战为结界首领
   E.maxHp *= m; E.hp = E.maxHp;
   if (C.hp != null) P.hp = Math.min(P.maxHp, C.hp);
   C.hp=P.hp;C.phase='fight';saveCullRun();
   if (R.ce) P.ce = P.maxCe;
   G.cullT = 90 + 20 * (R.time || 0);
-  toast(`第 ${C.round} 战`, '#e8ecf4', {size:120, life:1.4, y:420, sub:`死灭回游 · 对手：${CHAR[G.opp].name} · 得分 ${C.pts}`});
+  toast(isBossRound ? `第 ${C.round} 战 · 结界首领` : `第 ${C.round} 战`, isBossRound ? '#ffd36a' : '#e8ecf4', {size:isBossRound ? 94 : 120, life:1.5, y:420, sub:isBossRound ? `首领：${CHAR[G.opp].name} · 击败额外 +5 分并回血` : `死灭回游 · 对手：${CHAR[G.opp].name} · 得分 ${C.pts}`});
+}
+
+/* ================= 角色专属挑战（18 角色特级考核） ================= */
+const CHAL_KEY = 'jjkduel.chal.v1';
+const loadChalProg = () => { try { return JSON.parse(localStorage.getItem(CHAL_KEY)) || {}; } catch (e) { return {}; } };
+const saveChalProg = p => { try { localStorage.setItem(CHAL_KEY, JSON.stringify(p)); } catch (e) {} };
+const CHALLENGES = {
+  gojo:{title:'苍赫合鸣 · 天上天下', opp:'sukuna', rule:'宿敌平安真身开局；双方开局满咒力且回气 ×1.25，正面展开巅峰咒术对决。', goal:'解放六眼并用「虚式·茈」或「无限制·茈」命中宿傩后获胜', goalShort:'六眼解放 + 茈命中',
+    setup(P, E){ P.ce = P.maxCe; E.heian = true; E.maxHp = CHAR.sukuna.php * DIFF[G.diff].hp * 1.05; E.hp = E.maxHp; E.ce = E.maxCe; },
+    check(P, E, D){ return !!(P.unmasked && (D.pSrc.purple || D.pSrc.unlim)); }},
+  sukuna:{title:'御厨开竈 · 伏魔降世', opp:'mahoraga', rule:'魔虚罗开局已适应「体术」；宿傩先切后烹，竈·开伤害 +15%。', goal:'用「竈·开」或「世界斩」命中魔虚罗并击败对手', goalShort:'竈·开 / 世界斩命中',
+    setup(P, E){ E.adapt['体术'] = {p:4, done:true, seen:0}; E.wheelA = E.wheelT = Math.PI; },
+    check(P, E, D){ return !!(D.pSrc.fuga || D.pSrc.wslash); }},
+  yuta:{title:'百术拟态 · 纯爱一击', opp:'kenjaku', rule:'羂索开局携带 2 枚咒灵；乙骨 L 里香冷却缩减 25%。', goal:'发动「完全显现」或「真赝相爱」，并用「纯爱」或「雅各布天梯」命中', goalShort:'显现/领域 + 纯爱/天梯',
+    setup(P, E){ E.orbs = 2; P.ce = Math.min(P.maxCe, P.maxCe * .7); },
+    check(P, E, D, F){ return !!((F.manifest || F.domain) && (D.pSrc.love || D.pSrc.jacob)); }},
+  mahoraga:{title:'八握法轮 · 万法归寂', opp:'gojo', rule:'魔虚罗适应推演速度 ×1.35，体验越战越无解的完全适应。', goal:'单局内完成至少 1 项完全适应（4/4）并击败五条悟', goalShort:'完成 1 项完全适应',
+    setup(P, E){ E.ce = E.maxCe; },
+    check(P){ return Object.values(P.adapt || {}).some(a => a.done); }},
+  yujiM:{title:'三百年之径 · 黑闪连环', opp:'dabura', time:75, rule:'限时 75 秒快节奏决胜，黑闪判定窗口微幅放宽。', goal:'单局内打出至少 3 次黑闪并在限时内击败达布拉', goalShort:'单局 3 次黑闪',
+    setup(P){ P.ce = P.maxCe * .7; },
+    check(P, E, D){ return (D.pBf || 0) >= 3; }},
+  kenjaku:{title:'千年谋算 · 极涡吞天', opp:'yuki', rule:'羂索开局自带 2 枚咒灵储备，开局即可施展加速满蓄极之番·涡。', goal:'用「极之番·涡」累计造成 ≥ 35 伤害且展开「胎藏遍野」', goalShort:'涡≥35伤 + 胎藏遍野',
+    setup(P){ P.orbs = 2; P.ce = P.maxCe * .75; },
+    check(P, E, D, F){ return ((D.pSrc.uzu && D.pSrc.uzu.damage) || 0) >= 35 && !!F.domain; }},
+  yuji:{title:'径庭极意 · 黑闪破壳', opp:'mahito', rule:'纯粹的体术与黑闪对决；真人濒死会开启遍杀即灵体，唯有黑闪破甲。', goal:'单局打出 ≥ 2 次黑闪，或用黑闪击破「遍杀即灵体」', goalShort:'2次黑闪 / 击破遍杀',
+    setup(){},
+    check(P, E, D){ return (D.pBf || 0) >= 2 || !!(G.stats && G.stats.distortBroken); }},
+  megumi:{title:'十影合围 · 暗翳压顶', opp:'toji', rule:'伏黑惠开局 65% 咒力，O「脱兔·潜影」冷却缩减 25%。', goal:'施放「脱兔·潜影」并触发「满象压顶」或展开「嵌合暗翳庭」', goalShort:'脱兔 + 压顶/暗翳庭',
+    setup(P){ P.ce = P.maxCe * .65; },
+    check(P, E, D, F){ return !!F.rabbit && !!(D.pSrc.eleDrop || F.garden); }},
+  choso:{title:'百敛穿贯 · 赤鳞燃血', opp:'yuji', rule:'胀相开局 75% 咒力，正面对抗高专虎杖的高速近战压迫。', goal:'开启「赤鳞跃动·载」并用「穿血」命中至少 2 次', goalShort:'赤鳞跃动 + 穿血×2',
+    setup(P){ P.ce = P.maxCe * .75; },
+    check(P, E, D, F){ return !!F.scale && ((D.pSrc.cpierce && D.pSrc.cpierce.hits) || 0) >= 2; }},
+  yorozu:{title:'构筑极境 · 虫铠真球', opp:'sukuna', rule:'万开局 70% 咒力；对抗常规宿傩，打通虫甲近战转真球领域闭环。', goal:'披上「虫之铠」并用「真球」或「三重疾苦」命中对手', goalShort:'虫之铠 + 真球/领域',
+    setup(P, E){ P.ce = P.maxCe * .7; E.maxHp = CHAR.sukuna.php * DIFF[G.diff].hp; E.hp = E.maxHp; },
+    check(P, E, D, F){ return !!F.armor && !!(D.pSrc.ysphere || D.pSrc.forge); }},
+  higuruma:{title:'铁面判官 · 死刑执行', opp:'yuji', rule:'日车开局满咒力；通过格挡或打断取证后立即开庭审判。', goal:'成功开庭并完成有罪判决（没收或死刑）后击败对手', goalShort:'完成有罪判决',
+    setup(P){ P.ce = P.maxCe; },
+    check(P, E, D, F){ return !!F.verdict; }},
+  jogo:{title:'火山积热 · 天火陨落', opp:'kashimo', rule:'火神对雷神！漏瑚积热持续时间延长至 11 秒，蓄满积热天火砸落。', goal:'在积热状态下用「极之番·隕」命中并引爆积热', goalShort:'隕引爆积热',
+    setup(P){ P.ce = P.maxCe * .7; },
+    check(P, E, D, F){ return !!F.meteorDetonate; }},
+  mahito:{title:'无为戏魂 · 瞬域绝杀', opp:'choso', rule:'真人咒力回复 ×1.25；贴身无为转变接 0.2 秒自闭圆顿裹终结战局。', goal:'用「无为转变」命中 ≥ 2 次且「自闭圆顿裹」命中对手', goalShort:'无为转变×2 + 0.2s领域',
+    setup(P){ P.ce = P.maxCe * .7; },
+    check(P, E, D){ return ((D.pSrc.mtouch && D.pSrc.mtouch.hits) || 0) >= 2 && !!D.pSrc.mdomain; }},
+  kashimo:{title:'雷神降临 · 琥珀绝唱', opp:'sukuna', rule:'直面平安宿傩（体力 ×0.85）；鹿紫云开局满咒力，以十秒琥珀决胜负。', goal:'用「放电」命中 ≥ 2 次并开启「幻兽琥珀」拿下胜利', goalShort:'放电×2 + 幻兽琥珀',
+    setup(P, E){ P.ce = P.maxCe; E.heian = true; E.maxHp = CHAR.sukuna.php * DIFF[G.diff].hp * .85; E.hp = E.maxHp; },
+    check(P, E, D, F){ return ((D.pSrc.kzap && D.pSrc.kzap.hits) || 0) >= 2 && !!F.amber; }},
+  yuki:{title:'星怒破壁 · 假想质量', opp:'kenjaku', rule:'九十九开局 70% 咒力；以星之怒霸体与假想质量正面对决羂索。', goal:'开启「星之怒」并用质量拳/伽楼罗累计造成 ≥ 45 伤害', goalShort:'星之怒 + 质量/伽楼罗≥45',
+    setup(P){ P.ce = P.maxCe * .7; },
+    check(P, E, D, F){ return !!F.mass && (((D.pSrc.ymass && D.pSrc.ymass.damage) || 0) + ((D.pSrc.garuda && D.pSrc.garuda.damage) || 0)) >= 45; }},
+  geto:{title:'百鬼夜行 · 极番漩涡', opp:'yuta', rule:'夏油杰开局咒灵库存高达 4600，百鬼夜行与满档极之番·漩涡一触即发。', goal:'发动「百鬼夜行（O）」并用「极之番·漩涡」命中乙骨', goalShort:'百鬼夜行 + 漩涡命中',
+    setup(P){ P.stock = 4600; P.ce = P.maxCe * .75; },
+    check(P, E, D, F){ return !!F.parade && !!(D.pSrc.uzu || D.pSrc.guzu); }},
+  toji:{title:'零咒猎杀 · 暴君破界', opp:'gojo', rule:'甚尔开局自带 45 暴君值；用天逆鉾破开无下限，展开零咒猎杀。', goal:'用「天逆鉾」破除无下限，并用「释魂刀」命中或开启「天与暴君」', goalShort:'天逆鉾破界 + 释魂刀/暴君',
+    setup(P){ P.drive = 45; },
+    check(P, E, D, F){ return !!F.nullify && (!!D.pSrc.tsoul || !!F.tyrant); }},
+  dabura:{title:'幽明逆越 · 异星之王', opp:'mahoraga', rule:'达布拉开局 75% 咒力；以幽明异境逆越压制魔虚罗适应并终结战斗。', goal:'展开「暗与光的异界」并用「光速」或「逆转·黑洞」命中魔虚罗', goalShort:'展开领域 + 光速/黑洞',
+    setup(P){ P.ce = P.maxCe * .75; },
+    check(P, E, D, F){ return !!F.domain && !!(D.pSrc.dflash || D.pSrc.dhole); }},
+};
+function challengeMasteryMet() {
+  if (G.mode !== 'challenge' || !G.chal || !G.P || !G.E) return false;
+  const D = ensureDetail() || { pSrc:{} }, F = G.chalFlags || {};
+  return !!G.chal.check(G.P, G.E, D, F);
+}
+function pollChallengeMastery() {
+  if (G.mode !== 'challenge' || !G.chal || G.chalMastered || !G.P || !G.E) return;
+  if (challengeMasteryMet()) {
+    G.chalMastered = true;
+    toast('精通目标达成', '#ffe28a', {size:56, life:1.4, y:240, sub:'击败对手即获金印 ★'});
+    sfx('inf', {owner:G.P, x:G.P.x, gain:.7, key:'chalMaster'});
+  }
+}
+function challengeTick(dt) {
+  if (G.mode !== 'challenge' || !G.chal || !G.P || !G.E || G.state !== 'fight' || G.scene) return;
+  const P = G.P, E = G.E, F = G.chalFlags || (G.chalFlags = {});
+  if (P.rikaUntil && G.time < P.rikaUntil) F.manifest = true;
+  if ((G.domain && G.domain.owner === P) || (G.dual && (G.dual.go === P || G.dual.su === P))) F.domain = true;
+  if (P.gardenT > 0) F.garden = true;
+  if (P.scaleT > 0) F.scale = true;
+  if (P.yArmorT > 0) F.armor = true;
+  if (G.time < (E.confUntil || 0) || P.swordT > 0) F.verdict = true;
+  if (P.amberT > 0) F.amber = true;
+  if (P.massT > 0) F.mass = true;
+  if (P.night > 0 || P.nightUsed) F.parade = true;
+  if (P.burstTime > 0 || P.violentUsed) F.tyrant = true;
+  if (P.act && P.act.name === 'frabbit') F.rabbit = true;
+  pollChallengeMastery();
+  if (G.chalT != null) {
+    G.chalT -= dt;
+    if (G.chalT <= 0 && !P.ko) {
+      P.lastHit = G.time; P.hp = 0;
+      toast('挑战超时', '#ff5a4a', {size:100, life:1.8, y:330, sub:'未能在限时内击败对手'});
+    }
+  }
+}
+function nextChallengeChar() {
+  const keys = Object.keys(CHALLENGES), prog = loadChalProg(), idx = keys.indexOf(G.pick);
+  for (let step = 1; step <= keys.length; step++) { const k = keys[(idx + step) % keys.length]; if (!prog[k]?.clear) return k; }
+  for (let step = 1; step <= keys.length; step++) { const k = keys[(idx + step) % keys.length]; if (!prog[k]?.master) return k; }
+  return keys[(idx + 1) % keys.length];
 }
 function cullRuleChoice() {
   const box=$('rules'),keys=G.cull.choices;
@@ -11154,7 +11319,7 @@ function vowMul(att, src) {
 function makeFighter(who, x, face, ai) {
   const D = CHAR[who], m = ai ? DIFF[G.diff].hp * ((OPP_HP[who] || {})[G.pick] || 1) * (G.mode === 'story' ? G.storyHp || 1 : 1) : 1, base = !ai && D.php ? D.php : D.hp;   // 宿傩当玩家用 php，当 Boss 用 hp
   return {who, x, y:GROUND, vx:0, vy:0, face, hp:base * m, maxHp:base * m, ce:D.ce * .5, maxCe:D.ce, act:null, combo:0,
-    hitstun:0, stun:0, invul:0, guard:false, guardT:0, guardHp:100, lastGuard:-10, burnout:0, zone:0, bfChain:0, soulLock:0, lastHit:-10, pose:Object.assign({}, PO[D.idle]),
+    hitstun:0, stun:0, invul:0, techCd:0, techInvul:0, guard:false, guardT:0, guardHp:100, lastGuard:-10, burnout:0, zone:0, bfChain:0, soulLock:0, lastHit:-10, pose:Object.assign({}, PO[D.idle]),
     wt:0, dashCd:0, cd:{}, ai, think:.6, plan:'approach', ko:false, koT:0, flash:0, J:null, K:D.K, copies:['yspeech', 'usurabi'], copyIdx:0,
     drive:0,damageBank:0,violentUsed:false,burstTime:0,linkDash:0,evadeCd:0,evadeBeat:0,stock:4000, night:0, waves:0, nightUsed:false, adapt:{}, wheelA:0, wheelT:0, wheelGlow:0, unmasked:false, unlimUsed:false};
 }
@@ -11169,7 +11334,12 @@ function keyDown(code) { if (G.state === 'paused' || document.hidden) return; if
 function keyUp(code) { if (held.has(code)) { released.add(code); practiceInput(code,false); } held.delete(code); }
 document.addEventListener('keydown', e => {
   if(document.getElementById('modelRoom').open||document.getElementById('pvRoom')?.open)return;
-  if ((e.code === 'Escape' || e.code === 'KeyR') && e.repeat) return;
+  if ((e.code === 'Escape' || e.code === 'KeyR' || e.code === 'KeyN') && e.repeat) return;
+  if (G.state === 'result' && !result.hidden && !$('cullRestart').open && !(e.target instanceof HTMLInputElement)) {
+    if (e.code === 'KeyR') { e.preventDefault(); $('again').click(); return; }
+    if (e.code === 'KeyN' && !$('nextLv').hidden && !$('nextLv').disabled) { e.preventDefault(); $('nextLv').click(); return; }
+    if (e.code === 'Escape') { e.preventDefault(); $('back').click(); return; }
+  }
   if (e.code === 'Escape') {
     if($('cullRestart').open)return;
     e.preventDefault();togglePause();return;
@@ -11209,7 +11379,7 @@ document.getElementById('pad').addEventListener('contextmenu', e => e.preventDef
     const d = Math.hypot(dx, dy), m = d > R ? R / d : 1;
     place(sk, cx + dx * m, cy + dy * m);
     set('KeyD', dx > R * .3); set('KeyA', dx < -R * .3);
-    set('KeyW', dy < -R * .6); set('KeyS', dy > R * .6);
+    set('KeyW', dy < -R * .6); set('KeyS', dy > R * .46 && Math.abs(dy) >= Math.abs(dx) * .85);
   };
   const end = e => {
     if (e.pointerId !== pid) return;
@@ -11225,6 +11395,49 @@ document.getElementById('pad').addEventListener('contextmenu', e => e.preventDef
   inputResetters.push(() => { const id=pid;pid=null;on.clear();z.classList.remove('on');if(id!==null&&z.hasPointerCapture(id))z.releasePointerCapture(id);home(); });
   if (window.ResizeObserver) new ResizeObserver(() => pid === null && home()).observe(z);
 })();
+
+/* ================= 即插即用游戏手柄轮询（Web Gamepad API） ================= */
+const gpPrev = [new Set(), new Set()];
+let gpPausePrev = false;
+function pollGamepads() {
+  if (!navigator.getGamepads) return;
+  const pads = navigator.getGamepads();
+  if (!pads) return;
+  const p0 = pads[0];
+  if (p0 && p0.connected) {
+    const startDown = !!(p0.buttons[9]?.pressed);
+    if (startDown && !gpPausePrev && (G.state === 'fight' || G.state === 'paused')) togglePause();
+    gpPausePrev = startDown;
+  } else gpPausePrev = false;
+  if (G.state !== 'fight' && !G.scene) {
+    for (let i = 0; i < 2; i++) { for (const k of gpPrev[i]) keyUp(k); gpPrev[i].clear(); }
+    return;
+  }
+  const mapPad = (pad, idx, is2P) => {
+    const prev = gpPrev[idx], cur = new Set();
+    if (pad && pad.connected) {
+      const ax = pad.axes[0] || 0, ay = pad.axes[1] || 0, btn = n => !!(pad.buttons[n]?.pressed || (pad.buttons[n]?.value || 0) > .35);
+      const L = is2P ? 'ArrowLeft' : 'KeyA', R = is2P ? 'ArrowRight' : 'KeyD', U = is2P ? 'ArrowUp' : 'KeyW', D = is2P ? 'ArrowDown' : 'KeyS';
+      if (ax < -.35 || btn(14)) cur.add(L);
+      if (ax > .35 || btn(15)) cur.add(R);
+      if (ay < -.55 || btn(12) || btn(0)) cur.add(U);
+      if (ay > .48 || btn(13)) cur.add(D);
+      if (btn(2)) cur.add(is2P ? 'Digit1' : 'KeyJ');
+      if (btn(3)) cur.add(is2P ? 'Digit2' : 'KeyK');
+      if (btn(1)) cur.add(is2P ? 'Digit3' : 'KeyL');
+      if (btn(5)) cur.add(is2P ? 'Digit4' : 'KeyU');
+      if (btn(7)) cur.add(is2P ? 'Digit5' : 'KeyI');
+      if (btn(6)) cur.add(is2P ? 'Digit6' : 'KeyO');
+      if (btn(4)) cur.add(is2P ? 'Enter' : 'ShiftLeft');
+    }
+    for (const k of cur) if (!prev.has(k)) keyDown(k);
+    for (const k of prev) if (!cur.has(k)) keyUp(k);
+    gpPrev[idx] = cur;
+  };
+  mapPad(pads[0], 0, false);
+  if (G.mode === 'local') mapPad(pads[1], 1, true);
+  else if (gpPrev[1].size) { for (const k of gpPrev[1]) keyUp(k); gpPrev[1].clear(); }
+}
 
 /* ================= 音效 ================= */
 // WebAudio 合成音效：碰撞与出手分开，音量在混响和限幅之后控制。
@@ -11685,9 +11898,38 @@ function lightning(x, y, col = '#ff1a1a') {
 }
 function body(f) { return {x:f.x, y:f.y - 105 * f.K}; }
 
-function recordFeedback(att, def, dmg, src, o, m) {
-  if (!G.stats || att !== G.E || def !== G.P || !(dmg > 0)) return;
+const SRC_NAMES = {atk:'体术', bf:'黑闪', soulTail:'遍杀尾击', blue:'苍', red:'赫', purple:'虚式·茈', unlim:'无限制·茈', void:'无量空处', dismantle:'解', cleave:'捌', wslash:'世界斩', fuga:'竈·开', shrine:'伏魔御厨子', love:'纯爱', jacob:'雅各布天梯', rika:'里香', yspeech:'咒言', usurabi:'宇守罗弹', ymetal:'液态金属', ysphere:'真球', forge:'三重疾苦', yorox:'贯牛', ymaho:'魔虚罗', cpierce:'穿血', cnova:'超新星', bmet:'血星磊', cblade:'血刃', cring:'刈祓', flood:'满象喷水', eleDrop:'满象压顶', jvolc:'火山', meteor:'极之番·隕', insect:'火礫虫', volcano:'盖棺铁围山', bolt:'雷击', emw:'电磁波', kzap:'放电', kthrust:'雷突', tsoul:'释魂刀', tspear:'天逆鉾', tcloud:'游云', hsword:'处刑人之剑', hsmash:'法槌重击', gavel:'投掷法槌', ymass:'质量拳', garuda:'伽楼罗', yhole:'黑洞', dhole:'逆转·黑洞', kgrav:'重力', uzu:'极之番·涡', imp:'咒灵群', womb:'胎藏遍野', dflash:'光速', dcage:'光之牢', dlight:'光线', dkill:'杀意之光', other:'幽明异境', mtouch:'无为转变', kaizo:'改造人', batai:'多重魂·拨体', mdom:'自闭圆顿裹', mdomain:'自闭圆顿裹', sdog:'影犬', gdog:'玉犬·浑', nue:'鵺', rabbit:'脱兔', ydiv:'逕庭拳', ykick:'突进踢', yheavy:'全力一拳', mslash:'退魔之剑', mslam:'猛击', mcut:'远斩/空间斩', grainbow:'虹龙', kuchi:'裂口女', guzu:'极之番·漩涡', pb:'穿血', ydis:'解', nova:'黑闪爆发'};
+function srcLabel(k) { return SRC_NAMES[k] || (typeof ADAPT_KEY !== 'undefined' && ADAPT_KEY[k]) || '招式'; }
+function ensureDetail() {
+  if (!G.stats) return null;
+  return G.stats.detail || (G.stats.detail = { pSrc:{}, eSrc:{}, pHits:0, eHits:0, pMaxChain:0, eMaxChain:0, pBlocks:0, eBlocks:0, pPerfectGuard:0, ePerfectGuard:0, pCounter:0, eCounter:0, pGuardBreak:0, eGuardBreak:0, pTech:0, eTech:0, pBf:0, eBf:0 });
+}
+function recordFeedback(att, def, dmg, src, o, m, guardBroken = false) {
+  if (!G.stats || !(dmg > 0)) return;
   const loss = Math.min(def.hp, dmg); if (!(loss > 0)) return;
+  const D = ensureDetail();
+  if (D) {
+    const isP = att === G.P;
+    const bag = isP ? D.pSrc : D.eSrc;
+    const rec = bag[src] || (bag[src] = { damage: 0, hits: 0 });
+    rec.damage += loss; rec.hits++;
+    if (isP) {
+      D.pHits++;
+      if (!o.sure && !o.quiet && (def.chain || 0) > D.pMaxChain) D.pMaxChain = def.chain || 0;
+      if (src === 'bf') D.pBf++;
+      if (guardBroken) D.pGuardBreak++;
+    } else {
+      D.eHits++;
+      if (!o.sure && !o.quiet && (def.chain || 0) > D.eMaxChain) D.eMaxChain = def.chain || 0;
+      if (src === 'bf') D.eBf++;
+      if (guardBroken) D.eGuardBreak++;
+    }
+    if (m < 1 && !guardBroken && def.guard && Math.sign(att.x - def.x) === def.face) {
+      if (def === G.P) D.pBlocks++; else D.eBlocks++;
+    }
+    if (G.mode === 'challenge' && isP) pollChallengeMastery();
+  }
+  if (att !== G.E || def !== G.P) return;
   const F = G.stats.feedback || (G.stats.feedback = {}), S = F.sources || (F.sources = {}), R = S[src] || (S[src] = {damage:0, hits:0});
   R.damage += loss; R.hits++; F.damage = (F.damage || 0) + loss;
   if (o.melee) F.melee = (F.melee || 0) + loss;
@@ -11758,23 +12000,44 @@ function hit(att, def, dmg, o = {}) {
   let m = 1, guardBroken = false;
   if (def.guard && o.soul && Math.sign(att.x - def.x) === def.face) toast(o.src === 'tsoul' ? '斩魂 · 无视防御' : '无视防御', '#d8fff0', {size:48, life:.8, x:b.x, y:b.y - 230});
   if (def.guard && !o.sure && !o.soul && Math.sign(att.x - def.x) === def.face) {
-    m = o.mass ? .6 : .25;
-    if (o.mass) toast('质量 · 压穿防御', '#ffd36a', {size:46, life:.8, x:b.x, y:b.y - 230});
-    def.ce = Math.max(0, def.ce - 3);
-    if (o.quiet) ringFx(b.x + def.face * 30, b.y, 70, '#cfe0ff', .25, 4);
-    const keepDummyGuard = G.mode === 'train' && def === G.E && G.train.dummy === 'guard';
-    if (!keepDummyGuard) {
-      const gDmg = o.guardBreak ? 42 : o.mass ? Math.max(24, dmg * 1.6) : o.heavy ? Math.max(18, dmg * 1.1) : Math.max(7, dmg * .95);
-      def.lastGuard = G.time;
-      def.guardHp = (def.guardHp ?? 100) - gDmg;
-      if (def.guardHp <= 0) {
-        guardBroken = true;
-        m = Math.max(m, .65);
-        def.guardHp = 100; def.guard = false; def.guardT = 0; def.act = null;
-        def.stun = Math.max(def.stun, .72); def.vx = att.face * 260;
-        ringFx(b.x, b.y, 175, '#ff9a72', .38, 9); sparks(b.x, b.y, '#cfe8ff', 22, 460); shake(12); sfx('heavy');
-        toast('破防', '#ffb070', {size:62, life:.85, x:b.x, y:b.y - 240, sub:'防御崩解'});
+    const justGuard = !def.ai && G.time - (def.guardStart ?? -9) <= .17 && G.time - (def.lastJustGuard ?? -9) >= .25;
+    if (justGuard) {
+      def.lastJustGuard = G.time;
+      m = o.mass ? .32 : .08;
+      def.guardHp = Math.min(100, (def.guardHp ?? 100) + 10);
+      if (def.maxCe > 0) def.ce = Math.min(def.maxCe, def.ce + 12);
+      else if (def.who === 'toji') buildDrive(def, 8);
+      if (o.melee) att.hitstun = Math.max(att.hitstun, .16);
+      const D = ensureDetail(); if (D) { if (def === G.P) D.pPerfectGuard++; else D.ePerfectGuard++; }
+      ringFx(b.x + def.face * 24, b.y, 138, '#fff2b8', .32, 7);
+      ringFx(b.x + def.face * 24, b.y, 92, '#bfe8ff', .24, 4);
+      if (!RM) sparks(b.x + def.face * 26, b.y, '#fff0b0', 16, 420);
+      sfx('inf', {owner:def, x:def.x, gain:.75, key:'justGuard', interval:.08, priority:3});
+      toast('见切', '#fff2b8', {size:52, life:.62, x:b.x, y:b.y - 235, sub:def.who === 'toji' ? '完美防反 · +8 暴君值' : '完美防反 · +12 咒力'});
+    } else {
+      m = o.mass ? .6 : .25;
+      if (o.mass) toast('质量 · 压穿防御', '#ffd36a', {size:46, life:.8, x:b.x, y:b.y - 230});
+      def.ce = Math.max(0, def.ce - 3);
+      if (o.quiet) ringFx(b.x + def.face * 30, b.y, 70, '#cfe0ff', .25, 4);
+      const keepDummyGuard = G.mode === 'train' && def === G.E && G.train.dummy === 'guard';
+      if (!keepDummyGuard) {
+        const gDmg = o.guardBreak ? 42 : o.mass ? Math.max(24, dmg * 1.6) : o.heavy ? Math.max(18, dmg * 1.1) : Math.max(7, dmg * .95);
+        def.lastGuard = G.time;
+        def.guardHp = (def.guardHp ?? 100) - gDmg;
+        if (def.guardHp <= 0) {
+          guardBroken = true;
+          m = Math.max(m, .65);
+          def.guardHp = 100; def.guard = false; def.guardT = 0; def.act = null;
+          def.stun = Math.max(def.stun, .72); def.vx = att.face * 260;
+          ringFx(b.x, b.y, 175, '#ff9a72', .38, 9); sparks(b.x, b.y, '#cfe8ff', 22, 460); shake(12); sfx('heavy');
+          toast('破防', '#ffb070', {size:62, life:.85, x:b.x, y:b.y - 240, sub:'防御崩解'});
+        }
       }
+    }
+    if (!guardBroken && G.mode === 'cull' && def === G.P && G.cull?.rules?.guardRef) {
+      const n = G.cull.rules.guardRef;
+      if (def.maxCe > 0) def.ce = Math.min(def.maxCe, def.ce + 14 * n); else if (def.who === 'toji') buildDrive(def, 8 * n);
+      if (o.melee) att.hitstun = Math.max(att.hitstun, .14);
     }
   }
   if (att.ai) dmg *= DIFF[G.diff].dmg;
@@ -11793,6 +12056,7 @@ function hit(att, def, dmg, o = {}) {
     else dmg *= .4;
   }
   dmg *= vowMul(att, src) * cullMul(att, src);
+  if (G.mode === 'challenge' && att === G.P && att.who === 'sukuna' && src === 'fuga') dmg *= 1.15;
   if (att.hidden > 0 && !o.sure) { dmg *= 1.3; att.hidden = 0; toast('偷袭', '#a8d8b0', {size:56, life:.8, x:b.x, y:b.y - 260}); }   // 蝇头掩护下的第一下
   if (o.sure && def.basket > 0) { m *= .15; ringFx(b.x, b.y, 110, '#e8d8b0', .25, 5); }   // 弥虚葛笼：必中只剩一成半
   else if (!o.sure && def.basket > 0 && m === 1) { def.basket = 0; if (att === G.P) unlock('basket'); }   // 结印中挨了普通攻击，葛笼被打断
@@ -11813,8 +12077,8 @@ function hit(att, def, dmg, o = {}) {
   }
   if (att.who === 'mahoraga' && def.who === 'sukuna' && src === 'mslash') dmg *= 1.5;   // 退魔之剑带正能量，对咒灵特别有效
   if(m===1&&att.who==='jogo'){
-    if(src==='insect'||src==='jvolc'){att.heat=Math.min(3,(att.heat||0)+(src==='insect'?1:2));att.heatT=8}
-    if(src==='meteor'&&att.heat){dmg+=att.heat*3.5;att.heat=att.heatT=0;ringFx(def.x,GROUND,260,'#ffd170',.4,10)}
+    if(src==='insect'||src==='jvolc'){att.heat=Math.min(3,(att.heat||0)+(src==='insect'?1:2));att.heatT=(G.mode==='challenge'&&att===G.P)?11:8}
+    if(src==='meteor'&&att.heat){dmg+=att.heat*3.5;att.heat=att.heatT=0;if(att===G.P&&G.chalFlags)G.chalFlags.meteorDetonate=true;ringFx(def.x,GROUND,260,'#ffd170',.4,10)}
   }
   if(att.who==='kenjaku'&&src==='imp'){
     if(m===1)att.orbs=Math.min(3,(att.orbs||0)+1);
@@ -11829,16 +12093,27 @@ function hit(att, def, dmg, o = {}) {
   }
   dmg *= m;
   if (G.dual && !o.sure && dmg >= 15 && (def === G.dual.go || def === G.dual.su)) G.dual.heavy = def;   // 受重创，维持不住领域
-  if (!o.sure) def.chain = G.time - def.lastHit < 1 ? (def.chain || 0) + 1 : 1;
+  if (!o.sure && !o.quiet) def.chain = G.time - def.lastHit < 1 ? (def.chain || 0) + 1 : 1;
+  if (m === 1 && !o.sure && !o.quiet && def.chain >= 4) dmg *= Math.max(.7, 1 - .1 * (def.chain - 3));   // 连招第 4 段起温和伤害递减，保留前三段满伤并防止超长压制秒杀
   if (adK && def.adapt[adK] && !def.adapt[adK].done) { def.adapt[adK].taken = (def.adapt[adK].taken || 0) + dmg; if (m === 1) def.adapt[adK].last = G.time; }
-  practiceHit(att,def,dmg,src,o,m);
-  recordFeedback(att, def, dmg, src, o, m);
+    practiceHit(att,def,dmg,src,o,m);
+  recordFeedback(att, def, dmg, src, o, m, guardBroken);
   def.recentHp=Math.max(def.recentHp||0,def.hp);
   if(def.who==='toji'&&!def.violentUsed){
     def.damageBank+=Math.min(def.hp,dmg)*10/def.maxHp;
     const steps=Math.floor(def.damageBank+1e-8);def.damageBank-=steps;buildDrive(def,steps*10)
   }
+  const hpBefore = def.hp;
   def.hp = Math.max(0, def.hp - dmg); def.lastHit = G.time; def.flash = .08; def.lastSrc = src;
+  const realLoss = Math.min(hpBefore, dmg);
+  if (m === 1 && !o.sure && !o.quiet && realLoss > 0) {
+    const prevC = att.liveCombo;
+    if ((def.chain || 1) <= 1 || !prevC || G.time - prevC.t > 1.35) att.liveCombo = { n: Math.max(1, def.chain || 1), dmg: realLoss, bf: src === 'bf', t: G.time, pop: 1 };
+    else { prevC.n = Math.max(prevC.n + 1, def.chain || 1); prevC.dmg += realLoss; prevC.bf = prevC.bf || src === 'bf'; prevC.t = G.time; prevC.pop = 1; }
+  }
+  if (G.mode === 'cull' && att === G.P && G.cull?.rules?.vamp && dmg > 0 && !att.ko) {
+    att.hp = Math.min(att.maxHp, att.hp + dmg * Math.min(.24, .12 * G.cull.rules.vamp));
+  }
   if (def.who === 'sukuna' && inYorozuDuel() && ['ymetal', 'ysphere', 'forge'].includes(src)) def.yTurns = Math.min(4, (def.yTurns || 0) + .65);
   if (def.who === 'higuruma') {
     def.harm = (def.harm || 0) + dmg;
@@ -11849,7 +12124,8 @@ function hit(att, def, dmg, o = {}) {
   if (G.mode === 'story') storyHit(att, def, src);
   if (def === G.P && src === 'dhole' && G.stats) G.stats.holeTaken = true;
   if (att.who === 'yujiM' || att.who === 'yuji') def.soulLock = Math.max(def.soulLock, 3);
-  if (o.nullify && def.who === 'gojo') { def.infOff = G.time + 2.5; toast('无下限 · 强制解除', '#e6e6ee', {size:56, life:1, x:b.x, y:b.y - 250, sub:'天逆鉾'}); }
+  if (o.nullify && def.who === 'gojo') { def.infOff = G.time + 2.5; if (att === G.P && G.chalFlags) G.chalFlags.nullify = true; toast('无下限 · 强制解除', '#e6e6ee', {size:56, life:1, x:b.x, y:b.y - 250, sub:'天逆鉾'}); }
+  let isCounter = false;
   if (m === 1) {
     def.hitstun = Math.max(def.hitstun, (o.stunT ?? .3) * (o.sure ? 1 : Math.max(.35, 1 - .1 * ((def.chain || 1) - 1))));
     const keepSign = o.sure && def.act && (def.act.name === 'domain' || def.act.name === 'ymaho');   // 必中打不断结印：在对方领域里展开自己的领域是原作里对抗必中的办法
@@ -11858,6 +12134,14 @@ function hit(att, def, dmg, o = {}) {
     if (def.yArmorT > 0) def.hitstun *= .65;
     if (def.scaleT > 0) def.hitstun *= .58;   // 赤鳞跃动 · 载：身体更耐打
     if (def.stun <= 0 && !keepSign) { if (!(armor && dmg < 15)) {
+      if (!o.sure && !o.quiet && def.act && !def.act.ev?.h && def.act.t >= .03 && !['dash','unmask','heianForm'].includes(def.act.name)) {
+        isCounter = true;
+        def.hitstun += .08;
+        if (att.maxCe > 0) att.ce = Math.min(att.maxCe, att.ce + 6); else if (att.who === 'toji') buildDrive(att, 6);
+        const D = ensureDetail(); if (D) { if (att === G.P) D.pCounter++; else D.eCounter++; }
+        ringFx(b.x, b.y, 148, '#ff7a50', .32, 7); ringFx(b.x, b.y, 96, '#ffe599', .22, 4);
+        toast('破招', '#ff9268', {size:50, life:.62, x:b.x, y:b.y - 235, sub:att.who === 'toji' ? '抢招打断 · +6 暴君值' : '抢招打断 · +6 咒力'});
+      }
       if(att.who==='higuruma'&&def.act&&def.act.name!=='dash'&&['hsmash','gavel','hthrow','atk'].includes(src))hgEvidence(att,'hgBreak');
       def.act = null;
     } def.vx = att.face * (o.kb ?? 220) * (armor ? .25 : 1); if (o.launch && !armor) def.vy = o.launch; }
@@ -11871,7 +12155,7 @@ function hit(att, def, dmg, o = {}) {
   }
   const atkShake = src === 'atk' ? [4.5, 7.5, 11.5][att.act?.i || 0] : null;
   const hitShake = m < 1 && !guardBroken ? (o.heavy || dmg >= 18 ? 5.5 : 3.2) : (o.shake ?? atkShake ?? 6);
-  G.hitstop = Math.max(G.hitstop, contactPause(att, src, o, m, dmg)); shake(hitShake);
+  G.hitstop = Math.max(G.hitstop, contactPause(att, src, o, m, dmg) + (isCounter ? .045 : 0)); shake(hitShake + (isCounter ? 3 : 0));
   dmgNum(clamp(b.x + (Math.sign(def.x-att.x)||att.face)*159 + (rand()-.5)*27,45,VW-45), b.y - 28, dmg, o.numCol || (att === G.P ? '#ffe9a8' : '#ff8a8a'));
   if(!o.quiet||src==="bf")impactVFX(att,def,src,o,m,dmg);
   contactAudio(att, def, src, o, m);
@@ -11879,9 +12163,8 @@ function hit(att, def, dmg, o = {}) {
     impactFrame(b.x, b.y, o.col || '#ffffff', dmg >= 30 ? .09 : .05);
   }
   if (att === G.P) G.stats.dealt += dmg; else G.stats.taken += dmg;
-  if (!o.sure && def.chain >= 8 && !def.ko) {   // 受身：连续挨太多下，自动弹开并短暂无敌
-    def.chain = 0; def.hitstun = 0; def.stun = 0; def.act = null; def.invul = .6; def.vx = att.face * 650; def.vy = -380;
-    ringFx(b.x, b.y, 120, '#e8ecf4', .35, 6); toast('受身', '#e8ecf4', {size:54, life:.6, x:b.x, y:b.y - 220});
+  if (!o.sure && !o.quiet && def.chain >= 6 && !def.ko) {   // 自动受身保护：连挨 6 下自动弹开脱身（贴墙时自动向场内越出墙角）
+    doTechRecover(def, 0, true);
   }
   if(src==='bf' && att.who==='yujiM' && m===1 && dmg>0){
     att.flashStock=Math.min(2,(att.flashStock||0)+1);
@@ -11910,7 +12193,11 @@ function melee(a, reach, dmg, o = {}) {
 /* ================= 动作 ================= */
 // 黑闪的判定窗口：拳头命中前 0.045 秒内只按一次 J 才算；虎杖更宽，状态绝佳时最宽（游戏设定）
 const heavyWindow = f => f.zone > 0 ? .22 : .30;
-const bfWin = f => f.who === 'yuji' ? (f.zone > 0 ? .02 : .035) : .055;
+const bfWin = f => {
+  let w = f.who === 'yuji' ? (f.zone > 0 ? .02 : .035) : .055;
+  if (f === G.P && ((G.mode === 'cull' && G.cull?.rules?.bf) || (G.mode === 'challenge' && f.who === 'yujiM'))) w = Math.max(.015, w - .015);
+  return w;
+};
 const once = (a, k, t) => { if (a.t < t || a.ev[k]) return false; a.ev[k] = 1; actionAudioEvent(a, k); return true; };
 const ACT = {
   atk:{dur:.27, pose:a => ['punch', 'punchB', 'kick'][a.i], upd(f, a) {
@@ -13919,6 +14206,7 @@ const adaptKey = src => ADAPT_KEY[src] || '术式';
 const adapted = (f, k) => f.who === 'mahoraga' && f.adapt[k] && f.adapt[k].done;
 function adaptGain(f, k, amt) {
   if (f.who !== 'mahoraga' || f.ko) return;
+  if (G.mode === 'challenge' && f === G.P) amt *= 1.35;
   const A = f.adapt[k] || (f.adapt[k] = {p:0, done:false, seen:G.time});
   if (A.done) return;
   const before = Math.floor(A.p); A.p = Math.min(4, A.p + amt); const now = Math.floor(A.p);
@@ -14931,10 +15219,63 @@ function shrineTactics(f,p,d,free,canTech){
   }
   f.plan='approach';f.think=Math.min(f.think,.19);
 }
+// 18 角色专属 AI 战斗风格配置：决定距离偏好、压迫/拉扯节奏、防反与闪避倾向（不改基础属性与伤害）
+const AI_STYLE = {
+  gojo:     { keep:() => 380,                   aggro:.82, guardMul:1.00, dodgeMul:1.22, jumpRate:.08, dashIn:.00, kite:.72, tag:'中距掌控 · 游斗反制' },
+  sukuna:   { keep:() => 140,                   aggro:.80, guardMul:1.00, dodgeMul:1.00, jumpRate:.08, dashIn:.00, kite:.12, tag:'王者压迫 · 远近双控' },
+  yuta:     { keep:f => linked(f) ? 145 : 180,  aggro:.82, guardMul:1.05, dodgeMul:1.10, jumpRate:.08, dashIn:.12, kite:.16, tag:'全能战术 · 切换连击' },
+  yuji:     { keep:() => 125,                   aggro:.94, guardMul:.76,  dodgeMul:1.15, jumpRate:.13, dashIn:.26, kite:.04, tag:'近身狂攻 · 黑闪突进' },
+  yujiM:    { keep:f => wideReady(f) ? 330 : 138, aggro:.90, guardMul:.82, dodgeMul:1.15, jumpRate:.11, dashIn:.20, kite:.08, tag:'强势体术 · 蓄闪广域解' },
+  toji:     { keep:f => f.hidden > 0 ? 115 : 175, aggro:.88, guardMul:.75, dodgeMul:1.45, jumpRate:.15, dashIn:.30, kite:.16, tag:'极速刺杀 · 闪避突袭' },
+  kashimo:  { keep:f => f.amberT > 0 ? 120 : 140, aggro:.93, guardMul:.76, dodgeMul:1.28, jumpRate:.14, dashIn:.24, kite:.06, tag:'雷神强袭 · 叠电必杀' },
+  mahoraga: { keep:() => 130,                   aggro:.92, guardMul:.64,  dodgeMul:.70,  jumpRate:.03, dashIn:.14, kite:.03, tag:'霸体硬冲 · 受击适应' },
+  yuki:     { keep:f => f.massT > 0 ? 120 : 150, aggro:.88, guardMul:.85, dodgeMul:.96,  jumpRate:.08, dashIn:.18, kite:.08, tag:'重拳破防 · 星怒压制' },
+  higuruma: { keep:f => f.swordT > 0 ? 115 : 205, aggro:.70, guardMul:1.36, dodgeMul:.95, jumpRate:.05, dashIn:.14, kite:.18, tag:'审慎格挡 · 持剑追杀' },
+  mahito:   { keep:f => f.distortT > 0 ? 120 : 175, aggro:.84, guardMul:.88, dodgeMul:1.16, jumpRate:.12, dashIn:.16, kite:.16, tag:'诡变破防 · 觉醒强压' },
+  yorozu:   { keep:f => f.yArmorT > 0 ? 125 : 255, aggro:.78, guardMul:1.00, dodgeMul:1.08, jumpRate:.09, dashIn:.14, kite:.28, tag:'虫铠突击 · 金属拉扯' },
+  megumi:   { keep:f => f.gardenT > 0 ? 165 : 255, aggro:.70, guardMul:1.05, dodgeMul:1.14, jumpRate:.10, dashIn:.08, kite:.32, tag:'式神掩护 · 潜影脱身' },
+  choso:    { keep:f => f.scaleT > 0 ? 185 : 310, aggro:.68, guardMul:1.02, dodgeMul:1.05, jumpRate:.06, dashIn:.10, kite:.34, tag:'血箭拉扯 · 赤鳞强攻' },
+  jogo:     { keep:() => 295,                   aggro:.66, guardMul:.88,  dodgeMul:1.18, jumpRate:.09, dashIn:.05, kite:.36, tag:'火山风筝 · 积热陨击' },
+  kenjaku:  { keep:() => 295,                   aggro:.66, guardMul:1.14, dodgeMul:1.04, jumpRate:.04, dashIn:.05, kite:.34, tag:'控场老谋 · 蓄涡压制' },
+  geto:     { keep:f => f.night > 0 ? 225 : 275, aggro:.70, guardMul:1.04, dodgeMul:1.02, jumpRate:.06, dashIn:.06, kite:.30, tag:'咒灵压场 · 游云补刀' },
+  dabura:   { keep:() => 305,                   aggro:.70, guardMul:1.02, dodgeMul:1.16, jumpRate:.08, dashIn:.10, kite:.32, tag:'光牢定身 · 亚光速斩' },
+};
+function aiStyle(f) { return AI_STYLE[f.who] || AI_STYLE.yuji; }
+function canTechRecover(f) {
+  return !!(f && !f.ko && f.hitstun > 0 && f.stun <= 0 && (f.techCd || 0) <= 0 && ((f.chain || 0) >= 3 || (!onGround(f) && f.vy > -180)));
+}
+function doTechRecover(f, prefDir = 0, auto = false) {
+  const e = opp(f), b = body(f);
+  let escDir = prefDir;
+  if (!escDir) {
+    if (f.x < WALL_L + 150) escDir = 1;
+    else if (f.x > WALL_R - 150) escDir = -1;
+    else escDir = Math.sign(f.x - e.x) || -f.face || 1;
+  }
+  f.chain = 0; f.hitstun = 0; f.stun = 0; f.act = null; f.buf = null; f.heavyFall = false;
+  f.invul = Math.max(f.invul, auto ? .55 : .42);
+  f.techInvul = auto ? .55 : .42;
+  if (!auto) {
+    const cdCut = (G.mode === 'cull' && f === G.P && G.cull?.rules?.techBreak) ? 1.5 * G.cull.rules.techBreak : 0;
+    f.techCd = Math.max(1.5, 4.5 - cdCut);
+    if (G.mode === 'cull' && f === G.P && G.cull?.rules?.techBreak) {
+      if (f.maxCe > 0) f.ce = Math.min(f.maxCe, f.ce + 25); else if (f.who === 'toji') buildDrive(f, 12);
+      f.techBoost = 2.0;
+    }
+  }
+  const D = ensureDetail(); if (D) { if (f === G.P) D.pTech++; else D.eTech++; }
+  f.vx = escDir * (auto ? 590 : 560);
+  f.vy = auto ? -450 : -440;
+  ringFx(b.x, b.y, auto ? 124 : 132, '#e8f4ff', .35, 6);
+  if (!RM) dustFx(f.x, f.K, -escDir);
+  sfx('whoosh', { owner: f, x: f.x, gain: .65, key: 'tech' });
+  toast('受身', '#e8f4ff', { size: 52, life: .58, x: b.x, y: b.y - 220, sub: auto ? '防连保护' : '主动脱身' });
+}
 function aiThink(f, dt) {
   if(hgCanReview(f)&&f.review.unsupported)hgReview(f);
   if (G.ph && G.ph.stealth && f === G.E) { f.vx = 0; f.guard = false; return; }
-  const p = opp(f), D = DIFF[G.diff], dx = p.x - f.x, dist = Math.abs(dx);
+  const p = opp(f), D = DIFF[G.diff], ST = aiStyle(f), dx = p.x - f.x, dist = Math.abs(dx);
+  if (f.hitstun > 0 && canTechRecover(f) && (f.chain || 0) >= 4 && rand() < D.dodge * .12) { doTechRecover(f, 0, false); return; }
   if(f.hitstun>0||f.stun>0)f.guardT=0;
   const punch=p.act?.name==='atk'?p.act:null;
   // Decide once on a visible opening. Walk into range, without a free hit or invincibility.
@@ -14986,21 +15327,22 @@ function aiThink(f, dt) {
       }
     }
   }
-  // 躲避飞行物
+  // 躲避飞行物（按角色风格差异化闪避率：甚尔/鹿紫云高机动，魔虚罗偏硬吃适应）
   for (const pr of G.projs) if (pr.owner === p && !pr.seen && Math.abs(pr.x - f.x) < 520 && Math.sign(f.x - pr.x) === Math.sign(pr.vx)) {
     pr.seen = true;
-    if (rand() < D.dodge * (p.who === 'toji' ? .6 : 1) + (p.vow === 'reveal' ? .25 : 0)) { if (pr.kind === 'purple' || rand() < .5) { if (onGround(f)) f.vy = -1000; } else if(f.who==='toji')tojiDash(f,-f.face);else start(f, 'dash', {dir:-f.face}); return; }
+    const dChance = clamp(D.dodge * ST.dodgeMul * (p.who === 'toji' ? .6 : 1) + (p.vow === 'reveal' ? .25 : 0), .05, .86);
+    if (rand() < dChance) { if (pr.kind === 'purple' || rand() < .5) { if (onGround(f)) f.vy = -1000; } else if(f.who==='toji')tojiDash(f,-f.face);else start(f, 'dash', {dir:-f.face}); return; }
   }
-  // 防御玩家的近身攻击
+  // 防御玩家的近身攻击（按角色风格差异化防反率：日车爱防取证，魔虚罗/虎杖以攻代守）
   if (punch && !punch.ev.h && !punch.seen && dist < 220 && onGround(f)) {
     p.act.seen = true;
     const known=G.time-p.lastFinish<2.6?Math.min(2,p.fullStrings||0):0;
-    const chance=Math.min(.79,D.guard*(p.who==='toji'?.65:1)+known*.24);
+    const chance=Math.min(.84,D.guard*ST.guardMul*(p.who==='toji'?.65:1)+known*.24);
     if(rand()<chance){f.guard=true;f.vx=0;f.guardT=.34;return}
   }
-  const spd = CHAR[f.who].spd * (f.burstTime>0?1.25:1) * (f.amberT > 0 ? 1.3 : 1) * (f.twistT > 0 ? .6 : 1) * (f.gardenT > 0 ? 1.15 : 1) * (f.scaleT > 0 ? 1.22 : 1) * (f.yArmorT > 0 ? 1.18 : 1), keep = f.who === 'gojo' ? 380 : 140;   // 五条悟喜欢保持中距离
+  const spd = CHAR[f.who].spd * (f.burstTime>0?1.25:1) * (f.amberT > 0 ? 1.3 : 1) * (f.twistT > 0 ? .6 : 1) * (f.gardenT > 0 ? 1.15 : 1) * (f.scaleT > 0 ? 1.22 : 1) * (f.yArmorT > 0 ? 1.18 : 1), keep = ST.keep(f);
   if (f.plan === 'approach') f.vx = Math.sign(dx) * spd * (dist > keep ? 1 : 0);
-  else if (f.plan === 'retreat') f.vx = -Math.sign(dx) * spd * .8;
+  else if (f.plan === 'retreat') f.vx = -Math.sign(dx) * spd * .82;
   else f.vx = 0;
   f.think -= dt; if (f.think > 0) return;
   f.think = D.think * (.7 + .6 * rand());
@@ -15010,6 +15352,10 @@ function aiThink(f, dt) {
   const free = !G.domain && !G.dual;
   // Optional forms consume all CE. Prefer a safe gap while reserves are low.
   const duelAI=G.mode!=='story';
+  if (duelAI && ST.dashIn >= .16 && onGround(f) && f.dashCd <= 0 && dist > keep + 95 && dist < 480 && !p.act && rand() < ST.dashIn * .55) {
+    if (f.who === 'toji') { tojiDash(f, f.face); return; }
+    if (f.ce >= 18) { f.ce -= 5; f.dashCd = .45; f.invul = .14; start(f, 'dash', {dir:f.face}); dustFx(f.x, f.K, -f.face); return; }
+  }
   if(duelAI && canTech && free && dist>310 && ce<36 && f.hp>f.maxHp*.5 &&
     ((f.who==='gojo'&&!f.unmasked)||(f.who==='sukuna'&&!f.heian)) &&
     aiTech(f,'O','formAI',4)) return;
@@ -15110,23 +15456,26 @@ function aiThink(f, dt) {
   } else if (f.who === 'megumi') {
     if (dist < 200 && p.stun > 0 && rand() < .9) { start(f, 'atk', {i:0, queue:true, aiChain:true}); return; }
     if (f.ce >= 100 && !(f.gardenT > 0) && rand() < .2 && aiTech(f, 'I', 'garden', 14)) return;
-    if (dist < 220 && rand() < .24 && aiTech(f, 'O', 'rabbit', 7)) return;
+    if (dist < 230 && (p.act?.name === 'atk' || rand() < .32) && aiTech(f, 'O', 'rabbit', 7)) { f.plan = 'retreat'; return; }
     if (dist > 180 && dist < 760 && (p.stun>.3||rand() < .45) && aiTech(f, 'U', 'elephant', 6)) return;
     if (dist > 90 && rand() < .5 && aiTech(f, 'K', 'dog', 3)) return;
     if (rand() < .45 && aiTech(f, 'L', 'nue', 4)) return;
     if (dist < 170) {
-      if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
-      f.plan = 'hold'; return;
+      if (rand() < .75) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .72}); return; }
+      f.plan = 'retreat'; return;
     }
   } else if (f.who === 'higuruma') {
     const courtLv = G.mode === 'story' && LEVELS[G.lv] && LEVELS[G.lv].court;
-    if (f.swordT > 0 && dist < 200 && aiTech(f, 'U', 'sword', 1.5)) return;
-    if (f.swordT > 0) { f.plan = 'approach'; return; }
-    if (!courtLv && opp(f).who !== 'toji' && hgScore(f) >= 12 && rand() < .45 && aiTech(f, 'I', 'court', 20)) return;
-    if (dist < 230 && rand() < .35 && aiTech(f, 'K', 'smash', 3)) return;
+    if (f.swordT > 0 && dist < 210 && aiTech(f, 'U', 'sword', 1.5)) return;
+    if (f.swordT > 0) {
+      if (duelAI && dist > 230 && dist < 520 && f.dashCd <= 0 && f.ce >= 5 && rand() < .45) { f.ce -= 5; f.dashCd = .45; f.invul = .14; start(f, 'dash', {dir:f.face}); dustFx(f.x, f.K, -f.face); return; }
+      f.plan = 'approach'; return;
+    }
+    if (!courtLv && opp(f).who !== 'toji' && hgScore(f) >= 12 && rand() < .48 && aiTech(f, 'I', 'court', 20)) return;
+    if (dist < 230 && (p.act || rand() < .35) && aiTech(f, 'K', 'smash', 3)) return;
     if (dist > 260 && dist < 820 && rand() < .35 && aiTech(f, 'L', 'throw', 2.6)) return;
     if (dist < 190) {
-      if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
+      if (rand() < .82) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .72}); return; }
       f.plan = 'hold'; return;
     }
   } else if (f.who === 'yorozu') {
@@ -15138,13 +15487,13 @@ function aiThink(f, dt) {
     f.plan = f.yArmorT > 0 ? 'approach' : dist < 250 ? 'retreat' : 'approach'; return;
   } else if (f.who === 'choso') {
     if (!(f.scaleT > 0) && rand() < .18 && aiTech(f, 'I', 'scale', 16)) return;
-    if (dist > 140 && dist < 440 && (p.bPoison>0||rand() < .32) && aiTech(f, 'O', 'cblade', 5.5)) return;
-    if (dist > 240 && rand() < .35 && aiTech(f, 'K', 'pierce', 1.8)) { if (f.act && f.act.name === 'cpierce') f.act.aiT = .2 + rand() * .9; return; }
-    if (dist > 140 && dist < 520 && rand() < .35 && aiTech(f, 'L', 'nova', 3)) return;
-    if (dist > 300 && rand() < .32 && aiTech(f, 'U', 'bmet', 2.6)) return;
+    if (dist > 140 && dist < 440 && (f.scaleT > 0 || p.bPoison>0 || rand() < .32) && aiTech(f, 'O', 'cblade', 5.5)) return;
+    if (dist > 240 && rand() < (f.scaleT > 0 ? .28 : .42) && aiTech(f, 'K', 'pierce', 1.8)) { if (f.act && f.act.name === 'cpierce') f.act.aiT = .2 + rand() * .9; return; }
+    if (dist > 140 && dist < 520 && rand() < (f.scaleT > 0 ? .45 : .35) && aiTech(f, 'L', 'nova', 3)) return;
+    if (dist > 300 && rand() < .34 && aiTech(f, 'U', 'bmet', 2.6)) return;
     if (dist < 180) {
-      if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
-      f.plan = 'hold'; return;
+      if (rand() < (f.scaleT > 0 ? .90 : .74)) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
+      f.plan = f.scaleT > 0 ? 'hold' : 'retreat'; return;
     }
   } else if (f.who === 'jogo') {
     if (free && rand() < (duelAI ? .42 : .25) && aiTech(f, 'I', 'domain', 20)) return;
@@ -15204,14 +15553,14 @@ function aiThink(f, dt) {
     }
   } else if (f.who === 'toji') {
     if(f.drive===100&&!G.cutin&&!storyLock(f,'O')&&aiTech(f,'O','tyrantAI',18))return;
-    if (!(f.hidden > 0) && dist > 260 && rand() < .12 && aiTech(f, 'I', 'flies', 16)) return;
+    if (!(f.hidden > 0) && dist > 260 && rand() < .14 && aiTech(f, 'I', 'flies', 16)) return;
     if (f.hidden > 0 && dist > 150) { f.plan = 'approach'; return; }
-    if (dist > 220 && dist < 760 && rand() < .4 && aiTech(f, 'K', 'spear', 2.2)) return;
-    if (dist > 120 && dist < 420 && (f.burstTime>0||rand()<.25) && aiTech(f, 'U', 'soul', 6)) return;
-    if (dist < 230 && rand() < .3 && aiTech(f, 'L', 'cloud', 4)) return;
+    if (dist > 200 && dist < 760 && rand() < (p.who === 'gojo' ? .58 : .42) && aiTech(f, 'K', 'spear', 2.2)) return;
+    if (dist > 120 && dist < 420 && (f.burstTime>0||rand()<.28) && aiTech(f, 'U', 'soul', 6)) return;
+    if (dist < 230 && rand() < .32 && aiTech(f, 'L', 'cloud', 4)) return;
     if (dist < 170) {
-      if (rand() < .9) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .8}); return; }
-      f.plan = 'hold'; return;
+      if (rand() < .9) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .82}); return; }
+      f.plan = 'retreat'; return;
     }
   } else if (f.who === 'dabura') {
     if (free && rand() < .32 && aiTech(f, 'I', 'domain', 20)) return;
@@ -15225,11 +15574,12 @@ function aiThink(f, dt) {
     }
     if (dist < 170) {
       if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
-      f.plan = 'hold'; return;
+      f.plan = 'retreat'; return;
     }
     if (dist >= 220 && rand() < .45 && aiTech(f, 'K', 'dlight', 1.6)) return;
   } else if (f.who === 'yujiM') {
     if (free && rand() < .3 && aiTech(f, 'I', 'domain', 20)) return;
+    if (wideReady(f) && dist < 240 && (f.face > 0 ? f.x - WALL_L : WALL_R - f.x) > 160 && rand() < .55) { f.plan = 'retreat'; return; }
     if (dist < 170) {
       if (rand() < .25 && aiTech(f, 'U', 'nova', 7)) return;
       if (rand() < .85) { start(f, 'atk', {i:0, queue:true, aiChain:rand() < .75}); return; }
@@ -15238,8 +15588,16 @@ function aiThink(f, dt) {
     if (dist < (wideReady(f)?1100:480) && (wideReady(f)||rand()<.35) && aiTech(f, 'L', 'ydis', 3)) return;
     if (dist >= 250 && rand() < .4 && aiTech(f, 'K', 'pb', 2.2)) return;
   }
-  if (onGround(f) && rand() < .08) f.vy = -950;
-  f.plan = rand() < (f.who === 'gojo' && dist < 380 ? .2 : .8) ? 'approach' : (f.who === 'gojo' && dist < 300 ? 'retreat' : 'hold');
+  // 角色专属机动：高侵略/刺客角色在中距离主动冲刺贴脸；远程/控场角色被贴身时主动拉扯
+  const roomBack = f.face > 0 ? f.x - WALL_L : WALL_R - f.x;
+  if (duelAI && onGround(f) && f.dashCd <= 0 && dist > keep + 115 && dist < 560 && rand() < ST.dashIn * (D.dodge / .32)) {
+    if (f.who === 'toji') { tojiDash(f, f.face); return; }
+    if (f.ce >= 12) { f.ce -= 5; f.dashCd = .45; f.invul = .14; start(f, 'dash', {dir:f.face}); dustFx(f.x, f.K, -f.face); return; }
+  }
+  if (onGround(f) && rand() < ST.jumpRate) f.vy = -950;
+  if (dist < keep * .82 && roomBack > 140 && rand() < ST.kite) f.plan = 'retreat';
+  else if (dist > keep * 1.08 && rand() < ST.aggro) f.plan = 'approach';
+  else f.plan = rand() < ST.aggro * .55 ? 'approach' : (dist < keep && roomBack > 140 && rand() < ST.kite * .7 ? 'retreat' : 'hold');
 }
 
 /* ================= 玩家操作 ================= */
@@ -15266,7 +15624,14 @@ function control(f) {
   if (f.ko || f.hitstun > 0 || f.stun > 0 || f.act) {
     for (const k of BUF_KEYS) if (isPressed(k) && !(k === 'KeyK' && f.who === 'yuta') && !(k === 'KeyJ' && (heavyBeat || f.act?.name === 'atk'))) f.buf = {k, until:G.time + .3};
   } else if (f.buf) { if (G.time <= f.buf.until) bufferPress(f, f.buf.k); f.buf = null; }
-  if (f.ko || f.hitstun > 0 || f.stun > 0) { f.guard = false; if (isReleased('KeyK')) { f.kT = 0; f.kCycled = false; } return; }
+  if (f.ko || f.hitstun > 0 || f.stun > 0) {
+    if (canTechRecover(f) && isPressed('ShiftLeft', 'ShiftRight', 'KeyW', 'ArrowUp', 'Space')) {
+      const esc = (isHeld('KeyD', 'ArrowRight') ? 1 : 0) - (isHeld('KeyA', 'ArrowLeft') ? 1 : 0);
+      doTechRecover(f, esc, false);
+      return;
+    }
+    f.guard = false; if (isReleased('KeyK')) { f.kT = 0; f.kCycled = false; } return;
+  }
   const a = f.act;
   if (a) {
     if (heavyBeat && isPressed('KeyJ')) a.beat = !a.beat && a.t >= heavyWindow(f) ? 1 : -1;
@@ -15305,10 +15670,14 @@ function control(f) {
     return;
   }
   const dir = (isHeld('KeyD', 'ArrowRight') ? 1 : 0) - (isHeld('KeyA', 'ArrowLeft') ? 1 : 0);
+  const wasGuard = f.guard;
   f.guard = isHeld('KeyS', 'ArrowDown') && onGround(f);
+  if (!wasGuard && f.guard && G.time - (f.guardRel ?? -9) >= .28) f.guardStart = G.time;
+  if (wasGuard && !f.guard) f.guardRel = G.time;
   if (f.guard && f.vow === 'noguard' && !f.vowBroken) { f.vowBroken = true; unlock('vowBreak'); f.burnout = Math.max(f.burnout, 3); const b = body(f); toast('破誓', '#ff5a4a', {size:90, life:1.2, x:b.x, y:b.y - 240, sub:'违背了不防之誓 · 加成消失 · 术式烧断'}); flashScreen('#ff2020', .25, .2); shake(10); }
   if (f.guard) { f.vx = 0; return; }
-  f.vx = dir * CHAR[f.who].spd * (f.burstTime>0?1.25:1) * (f.zone > 0 ? 1.1 : 1) * (f.amberT > 0 ? 1.3 : 1) * (f.twistT > 0 ? .6 : 1) * (f.gardenT > 0 ? 1.15 : 1) * (f.scaleT > 0 ? 1.22 : 1) * (f.yArmorT > 0 ? 1.18 : 1);
+  const cullSpd = (G.mode === 'cull' && f === G.P && G.cull?.rules?.regen && f.maxCe === 0) ? (1 + .1 * G.cull.rules.regen) : 1;
+  f.vx = dir * CHAR[f.who].spd * cullSpd * (f.techBoost > 0 ? 1.18 : 1) * (f.burstTime>0?1.25:1) * (f.zone > 0 ? 1.1 : 1) * (f.amberT > 0 ? 1.3 : 1) * (f.twistT > 0 ? .6 : 1) * (f.gardenT > 0 ? 1.15 : 1) * (f.scaleT > 0 ? 1.22 : 1) * (f.yArmorT > 0 ? 1.18 : 1);
   if (isPressed('KeyW', 'ArrowUp', 'Space') && onGround(f)) { f.vy = -980; sfx('jump'); }
   if(f.who==='toji'&&isPressed('ShiftLeft','ShiftRight')&&f.dashCd<=0){tojiDash(f,dir||f.face);return}
   if (f.who === 'gojo' && isPressed('ShiftLeft', 'ShiftRight') && f.dashCd <= 0 && f.ce >= 8) {
@@ -15566,8 +15935,10 @@ function updFighter(f, dt) {
   if(f.who==='geto' && !f.ko && G.state==='fight') tickParade(f,dt);
   const D = CHAR[f.who];
   if(f.who==='toji'&&!f.ko&&G.state==='fight')tickToji(f,dt);
-  for (const k in f.cd) f.cd[k] -= dt*(f.burstTime>0&&/^t[KLIU]$/.test(k)?1.25:f.gardenT>0&&/^t[KL]$/.test(k)?1.45:1);
-  f.dashCd -= dt; f.invul -= dt; f.flash -= dt; f.zone -= dt; f.soulLock -= dt; if (f.hidden > 0) f.hidden -= dt; if (f.massT > 0) f.massT -= dt; if (f.swordT > 0) f.swordT -= dt; if (f.scaleT > 0) f.scaleT -= dt;
+  const cullCdMul = (G.mode === 'cull' && f === G.P && G.cull?.rules?.cd) ? (1 / Math.max(.6, 1 - .2 * Math.min(2, G.cull.rules.cd))) : 1;
+  const chalCdMul = k => (G.mode === 'challenge' && f === G.P && ((f.who === 'yuta' && k === 'tL') || (f.who === 'megumi' && k === 'tO'))) ? 1.33 : 1;
+  for (const k in f.cd) f.cd[k] -= dt * cullCdMul * chalCdMul(k) * (f.burstTime>0&&/^t[KLIU]$/.test(k)?1.25:f.gardenT>0&&/^t[KL]$/.test(k)?1.45:1);
+  f.dashCd -= dt; f.invul -= dt; if (f.techCd > 0) f.techCd = Math.max(0, f.techCd - dt); if (f.techInvul > 0) f.techInvul = Math.max(0, f.techInvul - dt); if (f.techBoost > 0) f.techBoost = Math.max(0, f.techBoost - dt); if (f.liveCombo && f.liveCombo.pop > 0) f.liveCombo.pop = Math.max(0, f.liveCombo.pop - dt * 5); f.flash -= dt; f.zone -= dt; f.soulLock -= dt; if (f.hidden > 0) f.hidden -= dt; if (f.massT > 0) f.massT -= dt; if (f.swordT > 0) f.swordT -= dt; if (f.scaleT > 0) f.scaleT -= dt;
   if(f.heatT>0&&(f.heatT-=dt)<=0)f.heat=0;
   if (f.yArmorT > 0) f.yArmorT -= dt;
   if (f.who === 'sukuna' && inYorozuDuel() && !f.yMahoUsed) f.yTurns = Math.min(4, (f.yTurns || 0) + dt * .11);
@@ -15612,7 +15983,9 @@ function updFighter(f, dt) {
     const gGuard = f.who === 'gojo' && f.guard;   // 五条悟防御时关闭无下限，咒力回复加快
     const unmReg = linked(f) ? 1.5 : f.who === 'gojo' && f.unmasked ? 1.65 : f.who === 'sukuna' && f.heian ? 1.45 : 1;   // 六眼解放 / 完全受肉：咒力回复速度提升
     const infPause = f.who === 'gojo' && !gGuard && G.time - (f.blockT ?? -9) < 1.6;   // 刚用无下限挡过，咒力暂不回复
-    f.ce = Math.min(f.maxCe, f.ce + (infPause ? 0 : D.reg * unmReg * (f.zone > 0 ? 2 : 1) * (gGuard ? 1.8 : 1) * (isBoss(f) ? 1.5 : 1) * dt));   // 空着的手可以一直结印强化咒力
+    const cullReg = (G.mode === 'cull' && f === G.P && G.cull?.rules?.regen) ? (1 + .45 * G.cull.rules.regen) : 1;
+    const chalReg = (G.mode === 'challenge' && ((G.pick === 'gojo') || (f === G.P && f.who === 'mahito'))) ? 1.25 : 1;
+    f.ce = Math.min(f.maxCe, f.ce + (infPause ? 0 : D.reg * unmReg * cullReg * chalReg * (f.zone > 0 ? 2 : 1) * (gGuard ? 1.8 : 1) * (isBoss(f) ? 1.5 : 1) * dt));   // 空着的手可以一直结印强化咒力
     const rct = f.rct ?? D.rct;
     if (rct && G.time - f.lastHit > 3 && f.hp < f.maxHp && f.burnout <= 0 && f.soulLock <= 0) { const h0 = f.hp; f.hp = Math.min(f.maxHp, f.hp + rct * dt); f.rctHealed = (f.rctHealed || 0) + f.hp - h0; }
   }
@@ -15635,6 +16008,7 @@ function updFighter(f, dt) {
     if (hardLand) {
       heavyLandFx(f.x, f.K, f.vy);
       f.landSquash = { age: 0, dur: .18, amt: clamp(f.vy / 1100, .45, 1) };
+      if (f.heavyFall && !f.ko) f.invul = Math.max(f.invul, .24);   // 重摔落地短暂起身保护，避免被无缝压起身
       shake(Math.min(10, f.vy / 95));
       sfx('land', { owner: f, weight: clamp(f.vy / 820, .8, 1.4), key: 'ground', interval: .14 });
     } else {
@@ -15901,6 +16275,7 @@ function update(dt) {
   lessonTick(dt);
   // 胜负
   if (G.state === 'fight' && G.mode === 'story') stageTick();
+  if (G.state === 'fight' && G.mode === 'challenge') challengeTick(dt);
   if (G.state === 'fight' && G.mode === 'cull' && !G.scene) { G.cullT -= dt; if (G.cullT <= 0 && !G.P.ko) { G.P.lastHit = G.time; G.P.hp = 0; toast('术式被剥夺', '#ff5a4a', {size:100, life:2, y:330, sub:'限时内没有得分（原作规则：19 天分数不变）'}); } }
   if (G.state === 'fight' && G.P.vow === 'overtime' && !G.P.otOn && G.time >= 30) { G.P.otOn = true; const b = body(G.P); toast('加班开始', '#ffd36a', {size:80, life:1.3, x:b.x, y:b.y - 240, sub:'时间外劳动 · 输出 ×1.2'}); flashScreen('#ffd36a', .15, .15); }
   if (G.state === 'fight' && G.mode !== 'train') for (const f of [G.P, G.E]) if (f.hp <= 0 && !f.ko && !(G.mode === 'story' && stageKO(f))) {
@@ -17890,6 +18265,22 @@ function drawFighterAll(c, f, t) {
     }
     c.restore();
   }
+  if (f.techInvul > 0 && !f.ko) {
+    const ti = clamp(f.techInvul / .45, 0, 1);
+    c.save(); c.strokeStyle = `rgba(232,246,255,${(.38 + .42 * ti).toFixed(2)})`; c.lineWidth = 3;
+    c.beginPath(); c.ellipse(f.x, f.y - 108 * f.K, 56 * f.K / 1.5, 108 * f.K / 1.5, 0, 0, Math.PI * 2); c.stroke();
+    c.restore();
+  }
+  if (!f.ai && canTechRecover(f) && G.state === 'fight') {
+    const hd = f.J ? f.J.Hd : [f.x, f.y - 200 * f.K];
+    const lbl = IS_TOUCH ? '冲 · 受身' : 'Shift / 跳 · 受身';
+    c.save(); c.font = `700 18px ${SANS}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const tw = c.measureText(lbl).width + 20, px = clamp(hd[0], 90, VW - 90), py = Math.max(150, hd[1] - 58);
+    c.fillStyle = 'rgba(12,18,30,.82)'; c.strokeStyle = 'rgba(220,242,255,.85)'; c.lineWidth = 1.6;
+    c.fillRect(px - tw / 2, py - 14, tw, 28); c.strokeRect(px - tw / 2, py - 14, tw, 28);
+    c.fillStyle = '#edf7ff'; c.fillText(lbl, px, py + 1);
+    c.restore();
+  }
   if (f.guard) {
     const gr = f.guardRecoil, gk = gr ? (1 - clamp(gr.age / .18, 0, 1)) ** 2 : 0;
     const gx = f.x + f.face * (30 - (RM ? 0 : gk * 8)), gy = f.y - 110 * f.K;
@@ -18092,7 +18483,8 @@ function hud(c, t) {
     c.textAlign = 'center'; c.font = `700 18px ${SANS}`; c.fillStyle = 'rgba(232,236,244,.9)';
     c.fillText(G.practice && !G.lesson ? `训练 · ${G.practice.lastKind || '尚未命中'} ${Math.round(G.practice.lastDamage)} · 连续命中 ${G.practice.chain} 下 / ${Math.round(G.practice.damage)} · ${IS_TOUCH ? '暂停查看记录' : 'R 重置 · Esc 设置'}` : `训练场 · 上一击 ${Math.round(T.last)} · 连续命中 ${Math.round(T.combo)}（${T.n} 下）· ${IS_TOUCH ? '点暂停打开训练设置' : 'R 重置 · Esc 设置'}`, 800, ty);
   }
-  if (G.mode === 'cull' && G.cull && G.state === 'fight') { const top = TOUCH_LAND.matches; c.textAlign = 'center'; c.font = `900 22px ${SANS}`; c.fillStyle = G.cullT < 15 ? '#ff6a6a' : '#e8ecf4'; c.fillText(`死灭回游 · 第 ${G.cull.round} 战 · 得分 ${G.cull.pts} · 剩余 ${Math.max(0, Math.ceil(G.cullT))} 秒`, 800, top ? 236 : 172); }
+  if (G.mode === 'cull' && G.cull && G.state === 'fight') { const top = TOUCH_LAND.matches, boss = G.cull.round % 3 === 0; c.textAlign = 'center'; c.font = `900 22px ${SANS}`; c.fillStyle = G.cullT < 15 ? '#ff6a6a' : boss ? '#ffd36a' : '#e8ecf4'; c.fillText(`死灭回游 · 第 ${G.cull.round} 战${boss ? '（结界首领）' : ''} · 得分 ${G.cull.pts} · 剩余 ${Math.max(0, Math.ceil(G.cullT))} 秒`, 800, top ? 236 : 172); }
+  if (G.mode === 'challenge' && G.chal && G.state === 'fight') { const top = TOUCH_LAND.matches; c.textAlign = 'center'; c.font = `800 19px ${SANS}`; c.fillStyle = G.chalT != null && G.chalT < 15 ? '#ff6a6a' : G.chalMastered ? '#ffe28a' : '#dfe7f5'; c.fillText(`角色挑战 · ${G.chal.title}${G.chalT != null ? ` · 剩余 ${Math.max(0, Math.ceil(G.chalT))} 秒` : ''} · ${G.chalMastered ? '★ 精通目标已达成' : `精通：${G.chal.goalShort}`}`, 800, top ? 236 : 172); }
   if (G.dual) {
     const D = G.dual, dy = top ? 250 : 200;
     c.textAlign = 'center'; c.font = `900 22px ${SANS}`; c.fillStyle = '#ffffff';
@@ -18107,6 +18499,29 @@ function hud(c, t) {
     c.textAlign = 'center'; c.font = `900 22px ${SANS}`; c.fillStyle = col;
     c.fillText(`${{void:'无量空处', shrine:'伏魔御厨子', town:'领域展开', love:'真赝相爱', other:'暗与光的异界', womb:'胎藏遍野', volcano:'盖棺铁围山', forge:'三重疾苦'}[d.kind] || '领域展开'}  ${d.life.toFixed(1)}s`, 800, dy);
     bar(c, 650, dy + 10, 300, 6, d.life / d.max, col);
+  }
+  if (!G.cutin && !G.scene && (G.state === 'fight' || G.state === 'ending')) {
+    for (const [f, left] of [[P, true], [E, false]]) {
+      const lc = f.liveCombo;
+      if (!lc || lc.n < 2) continue;
+      const age = G.time - lc.t;
+      if (age > 1.55) continue;
+      const hasPanel = !!(f.tsPanel || f.yPanel || f.hgPanel || f.soulPanel || f.tojiShot || f.getoPanel || f.flashPanel || f.mahoPanel || f.daburaPanel || f.yutaPanel || f.kashimoPanel || f.megumiPanel || f.yujiPanel || f.chosoPanel);
+      if (hasPanel) continue;
+      const alpha = age > 1.15 ? clamp((1.55 - age) / .4, 0, 1) : 1;
+      const sc = RM ? 1 : (1 + .22 * lc.pop * lc.pop);
+      const col = lc.bf ? '#ff4a58' : lc.n >= 6 ? '#ff7058' : lc.n >= 4 ? '#ffe28a' : '#eef4ff';
+      const cx = left ? 72 : VW - 72, cy = top ? 222 : 216;
+      c.save(); c.globalAlpha = alpha; c.translate(cx, cy); c.scale(sc, sc);
+      c.textAlign = left ? 'left' : 'right'; c.textBaseline = 'alphabetic';
+      c.font = `900 44px ${BRUSH}`; c.lineWidth = 7; c.strokeStyle = 'rgba(0,0,0,.92)';
+      const head = `${lc.n} 连击`;
+      c.strokeText(head, 0, 0); c.fillStyle = col; c.fillText(head, 0, 0);
+      c.font = `700 18px ${SANS}`; c.lineWidth = 4;
+      const sub = `累计 ${Math.round(lc.dmg)} 伤${lc.bf ? ' · 黑闪' : ''}`;
+      c.strokeText(sub, 0, 24); c.fillStyle = '#e8ecf4'; c.fillText(sub, 0, 24);
+      c.restore();
+    }
   }
 }
 function toastLines(c, text, width, maxLines) {
@@ -18245,7 +18660,7 @@ function restoreMenuChoice() {
     for(const key of ['pick','opp'])if(Object.hasOwn(CHAR,saved[key]))G[key]=saved[key];
     if(Object.hasOwn(DIFF,saved.diff))G.diff=saved.diff;
     if(Object.hasOwn(VOWS,saved.vow))G.vow=saved.vow;
-    if(['duel','train','local','story','cull'].includes(saved.mode))G.mode=saved.mode;
+    if(['duel','train','local','story','cull','challenge'].includes(saved.mode))G.mode=saved.mode;
     if(IS_TOUCH&&G.mode==='local')G.mode='duel';
   } catch (_) {}
 }
@@ -18263,10 +18678,32 @@ function syncMenuChoice() {
   if(!hasOpponent&&menu.dataset.side==='opp')setMenuSide('pick');
   document.querySelectorAll('[data-char]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.char===G.pick));
   document.querySelectorAll('[data-diff]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.diff===G.diff));
-  const modes={duel:'对战',train:'训练场',local:'本地双人',story:'闯关',cull:'死灭回游'};
-  const versus=G.mode==='story'?'在关卡里选择出战':G.mode==='cull'?'连续挑战随机对手':CHAR[G.pick].name+' 对 '+CHAR[G.opp].name;
+  const modes={duel:'对战',train:'训练场',local:'本地双人',story:'闯关',cull:'死灭回游',challenge:'角色挑战'};
+  const prog = loadChalProg(), chalKeys = Object.keys(CHALLENGES);
+  const chalClear = chalKeys.filter(k => prog[k]?.clear).length, chalMaster = chalKeys.filter(k => prog[k]?.master).length;
+  const versus=G.mode==='story'?'在关卡里选择出战':G.mode==='cull'?'连续挑战随机对手':G.mode==='challenge'?`已通关 ${chalClear}/18 · 特级精通 ${chalMaster}/18`:CHAR[G.pick].name+' 对 '+CHAR[G.opp].name;
   $('menuSummary').textContent=modes[G.mode]+' · '+versus;
   $('menuPickNote').textContent=document.querySelector('[data-char="'+G.pick+'"] span').textContent;
+  $('menuPickNote').hidden = G.mode === 'challenge';
+  document.querySelectorAll('#menu .pick[data-char]').forEach(btn => {
+    const rec = prog[btn.dataset.char];
+    if (rec?.master) { btn.dataset.chal = '★'; btn.dataset.chalRank = 'master'; }
+    else if (rec?.clear) { btn.dataset.chal = '✓'; btn.dataset.chalRank = 'clear'; }
+    else { delete btn.dataset.chal; delete btn.dataset.chalRank; }
+  });
+  const card = $('chalCard');
+  if (card) {
+    card.hidden = G.mode !== 'challenge';
+    if (!card.hidden) {
+      const ch = CHALLENGES[G.pick], rec = prog[G.pick];
+      $('chalTitle').textContent = `${CHAR[G.pick].name} · ${ch.title}`;
+      const badge = $('chalBadge');
+      badge.className = 'chal-badge' + (rec?.master ? ' master' : rec?.clear ? ' clear' : '');
+      badge.textContent = rec?.master ? `★ 特级精通 · 最速 ${rec.best}s` : rec?.clear ? `✓ 已通关 · 最速 ${rec.best}s` : '未完成';
+      $('chalRule').textContent = `宿敌：${CHAR[ch.opp].name} · ${ch.rule}`;
+      $('chalGoal').textContent = `★ 精通条件：${ch.goal}`;
+    }
+  }
   syncCullContinue();
 }
 
@@ -18937,7 +19374,7 @@ $('achBack').addEventListener('click', () => { $('ach').hidden = true; menu.hidd
 $('storyBack').addEventListener('click', () => { $('story').hidden = true; menu.hidden = false; G.lv = null; syncTrain();buildBg(); });
 $('inBack').addEventListener('click', showStory);
 $('inGo').addEventListener('click', startLevel);
-$('nextLv').addEventListener('click', () => { if (G.mode === 'cull') { cullStart(); return; } if (G.lv + 1 < LEVELS.length) showIntro(G.lv + 1); else showStory(); });
+$('nextLv').addEventListener('click', () => { if (G.mode === 'cull') { cullStart(); return; } if (G.mode === 'challenge') { G.pick = nextChallengeChar(); syncTrain(); saveMenuChoice(); startGame(); return; } if (G.lv + 1 < LEVELS.length) showIntro(G.lv + 1); else showStory(); });
 /* ================= 角色上手试炼（练习目标为游戏教学设计） ================= */
 const LESSONS = {
   gojo:[{name:'苍拉住靶子', hit:['blue'], tip:'按 K 放苍，让靶子被苍吸住并受到伤害。'}, {name:'赫命中', hit:['red'], tip:'面向靶子按 L，让赫击中。远了先靠近。'}, {name:'展开无量空处', state:'void', tip:'按 I，等结印完成，无量空处真正展开。'}],
@@ -19144,7 +19581,8 @@ function syncTrain() {
   document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === G.mode));
   document.querySelectorAll('[data-dummy]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dummy === G.train.dummy));
   document.querySelectorAll('[data-opt]').forEach(x => x.setAttribute('aria-pressed', !!G.train[x.dataset.opt]));
-  $('start').textContent = G.mode === 'local' ? '开始双人对战' : G.mode === 'train' ? '进入训练场' : G.mode === 'story' ? '选择关卡' : G.mode === 'cull' ? `进入死灭回游（最高 ${cullBest()} 分）` : '开始对决';
+  const chRec = G.mode === 'challenge' ? loadChalProg()[G.pick] : null;
+  $('start').textContent = G.mode === 'local' ? '开始双人对战' : G.mode === 'train' ? '进入训练场' : G.mode === 'story' ? '选择关卡' : G.mode === 'cull' ? `进入死灭回游（最高 ${cullBest()} 分）` : G.mode === 'challenge' ? (chRec?.clear && !chRec.master ? `再战「${CHAR[G.pick].name}」冲精通` : `开始「${CHAR[G.pick].name}」挑战`) : '开始对决';
   practicePaint(true);
   $('localHelp').hidden = G.mode !== 'local';
   document.querySelector('.opp.who > span').textContent = G.mode === 'local' ? '二号玩家' : '对手';
@@ -19205,7 +19643,11 @@ function startGame() {
   setPauseIsolation(false);clearGameInput();
   stopAudio();
   initAudio(); buildBg();
+  G.chal = G.mode === 'challenge' ? CHALLENGES[G.pick] : null;
+  if (G.chal) G.opp = G.chal.opp;
+  G.chalFlags = {}; G.chalMastered = false; G.chalT = G.chal?.time || null;
   G.P = makeFighter(G.pick, 420, 1, false); G.E = makeFighter(G.opp, 1180, -1, G.mode !== 'local');
+  if (G.chal && G.chal.setup) G.chal.setup(G.P, G.E);
   G.P.vow = G.mode === 'train' || G.mode === 'local' ? 'none' : G.vow;
   if (G.mode === 'story' && LEVELS[G.lv] && (LEVELS[G.lv].heian || LEVELS[G.lv].id === 's3')) for (const f of [G.P, G.E]) if (f.who === 'sukuna' && (f === G.E || !LEVELS[G.lv].boss)) f.heian = true;
   if (G.P.vow === 'ce') { G.P.maxCe *= .6; G.P.ce = Math.min(G.P.ce, G.P.maxCe); }
@@ -19239,6 +19681,7 @@ function startGame() {
   }
   else if (G.mode === 'story' && LEVELS[G.lv].basket && G.E.who === 'sukuna') { toast(LEVELS[G.lv].title, '#ffffff', {size:130, life:1.6, y:420, sub:`第 ${G.lv + 1} 关 · ${CHAR[G.pick].name} 对 ${CHAR[G.opp].name} · 宿傩会用弥虚葛笼`}); }
   else if (G.mode === 'story') toast(LEVELS[G.lv].title, '#ffffff', {size:150, life:1.6, y:420, sub:`${LEVELS[G.lv].ifs ? 'IF · ' : `第 ${G.lv + 1} 关 · `}${CHAR[G.pick].name} 对 ${CHAR[G.opp].name}`});
+  else if (G.mode === 'challenge' && G.chal) toast(G.chal.title, '#ffe28a', {size:96, life:1.4, y:330, sub:`${CHAR[G.pick].name} 对 ${CHAR[G.opp].name} · ${G.chal.goalShort}`});
   else if (G.mode !== 'cull') toast('开战', '#ffffff', {size:96, life:.94, y:302, sub:`${CHAR[G.pick].name} 对 ${CHAR[G.opp].name}`});
   if (sc && sc.after && [G.P, G.E].some(f => f.who === 'mahoraga')) G.timers.push({t:3.2, fn() { startScene(sc.after()); }});
   };
@@ -19279,6 +19722,7 @@ function startGame() {
     : G.opp === 'gojo' ? '提示：无下限每挡一下都要消耗他的咒力，先逼他把咒力耗光。他开无量空处时立刻按 I 对撞。'
     : G.opp === 'yujiM' ? '提示：别让他贴身，三连击的最后一下是黑闪。用苍拉开距离再接赫；他开领域时按 I 对撞。'
     : {gojo:'提示：先用苍把宿傩拉过来，再接赫。领域并存时用赫或茈重创宿傩，伏魔御厨子就会崩溃。', yujiM:'提示：J 三连的最后一击必定是黑闪。持续命中能让宿傩没法回血，他开领域时用 I 对撞。'}[G.pick];
+  if (G.mode === 'challenge' && G.chal) hintEl.textContent = `角色挑战 · ${G.chal.title}：${G.chal.rule} ★ 精通条件：${G.chal.goal}`;
   if (G.mode === 'local') hintEl.textContent = '本地双人 · 一号 WASD / Shift / J K L U I；二号方向键 / Enter / 数字 1 2 3 4 5（支持小键盘）。Esc 暂停，双方均为玩家体力。';
   lessonStart();
   cv.focus && cv.focus();
@@ -19286,6 +19730,50 @@ function startGame() {
 }
 function fitView() { const a = $('arena'); if (a.classList.contains('land') && !a.classList.contains('max')) window.scrollBy(0, a.getBoundingClientRect().top); }
 const WIN_LINE = {yorozu:'（万将液态金属收回掌心，虫甲逐渐散去）', choso:'（胀相把血收回体内）', higuruma:'（日车松开领带，叹了口气）', jogo:'（漏瑚头顶的火山口喷出一股热气）', yuji:'（虎杖甩了甩拳头）', megumi:'（伏黑惠解开手印，影子缩回脚下）', mahito:'（真人歪着头笑了笑）', kashimo:'（鹿紫云一把如意扛回肩上）', kenjaku:'（羂索摸了摸额头的缝合线）', yuki:'（九十九由基跨上摩托，扬长而去）', geto:'（夏油杰把咒灵收回体内）', toji:'（伏黑甚尔把咒具塞回咒灵的肚子里）', dabura:'（光芒散去）', mahoraga:'（法阵转动的声音）', yuta:'乙骨忧太：「真失礼啊，这是纯爱哦。」', gojo:'五条悟：「放心吧，我是最强的。」', yujiM:'虎杖悠仁：「我还要再活三百年呢。」', sukuna:'两面宿傩：「认清你的立场。」'};
+function topSource(bag) {
+  const arr = Object.entries(bag || {}).sort((a, b) => b[1].damage - a[1].damage);
+  return arr[0] ? { key: arr[0][0], name: srcLabel(arr[0][0]), damage: Math.round(arr[0][1].damage), hits: arr[0][1].hits } : null;
+}
+function winSummary(s) {
+  const D = s && s.detail, top = topSource(D && D.pSrc), dealt = Math.max(1, s.dealt || 0);
+  const cues = [];
+  if (top && top.damage >= dealt * .28) cues.push(`核心输出「${top.name}」命中 ${top.hits} 次，打出全场 ${Math.min(100, Math.round(top.damage * 100 / dealt))}% 伤害`);
+  else if (D && D.pMaxChain >= 4) cues.push(`打出最高 ${D.pMaxChain} 连击，近身压制节奏占优`);
+  if (D && D.pBf > 0) cues.push(`触发 ${D.pBf} 次黑闪拉开血差`);
+  if (D && D.pCounter > 0) cues.push(`抓准起手打出 ${D.pCounter} 次破招打断`);
+  if (D && D.pGuardBreak > 0) cues.push(`强压打出 ${D.pGuardBreak} 次破防`);
+  if (D && D.pPerfectGuard > 0) cues.push(`触发 ${D.pPerfectGuard} 次精准见切化解攻势`);
+  else if (D && D.pBlocks >= 3) cues.push(`稳健格挡 ${D.pBlocks} 次化解攻势`);
+  if (D && D.pTech > 0) cues.push(`通过 ${D.pTech} 次受身脱困抢回先手`);
+  return cues.length ? '本局致胜关键：' + cues.slice(0, 2).join('，') + '。' : '本局攻防节奏稳健，顺利拿下对决。';
+}
+function renderResultBoard(isLocal) {
+  const box = $('resBoard'); if (!box) return;
+  const s = G.stats, D = s && s.detail;
+  if (!D) { box.hidden = true; box.textContent = ''; return; }
+  const pTop = topSource(D.pSrc), eTop = topSource(D.eSrc);
+  const pBlk = D.pBlocks + (G.P?.who === 'gojo' ? (s.blocked || 0) : 0);
+  const eBlk = D.eBlocks;
+  const card = (label, val, sub) => `<div class="res-card"><small>${label}</small><b>${val}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  const gridHtml = isLocal
+    ? [
+        card('伤害对比', `${Math.round(s.dealt)} : ${Math.round(s.taken)}`, '1P / 2P'),
+        card('最高连击', `${D.pMaxChain} : ${D.eMaxChain}`, '1P / 2P'),
+        card('成功格挡', `${pBlk} : ${eBlk}`, D.pPerfectGuard || D.ePerfectGuard ? `见切 ${D.pPerfectGuard}:${D.ePerfectGuard}` : D.pGuardBreak || D.eGuardBreak ? `破防 ${D.pGuardBreak}:${D.eGuardBreak}` : '防反次数'),
+        card('受身脱困', `${D.pTech} : ${D.eTech}`, D.pBf || D.eBf ? `黑闪 ${D.pBf}:${D.eBf}` : '主动+保护'),
+      ].join('')
+    : [
+        card('伤害对比', `${Math.round(s.dealt)}`, `承受 ${Math.round(s.taken)}`),
+        card('最高连击', `${D.pMaxChain} 连`, D.pBf ? `黑闪 ${D.pBf} 次` : D.pCounter ? `破招 ${D.pCounter} 次` : `命中 ${D.pHits} 次`),
+        card('格挡防反', `${pBlk} 次`, D.pPerfectGuard ? `见切 ${D.pPerfectGuard} 次` : D.pGuardBreak ? `打出破防 ${D.pGuardBreak}` : `对手挡 ${eBlk}`),
+        card('受身脱困', `${D.pTech} 次`, `对手受身 ${D.eTech}`),
+      ].join('');
+  const m1 = pTop ? `<strong>${pTop.name}</strong> · ${pTop.damage} 伤（${pTop.hits} 次）` : '暂无有效命中';
+  const m2 = eTop ? `<strong>${eTop.name}</strong> · ${eTop.damage} 伤（${eTop.hits} 次）` : '未承受有效伤害';
+  const movesHtml = `<div class="res-moves"><div class="res-move"><small>${isLocal ? '一号王牌招式' : '你的王牌招式'}</small>${m1}</div><div class="res-move threat"><small>${isLocal ? '二号王牌招式' : '对手最大威胁'}</small>${m2}</div></div>`;
+  box.innerHTML = `<div class="res-grid">${gridHtml}</div>${movesHtml}`;
+  box.hidden = false;
+}
 function showLocalResult() {
   G.state = 'result'; stopAudio(); held.clear(); pressed.clear(); released.clear();
   const draw = G.P.ko && G.E.ko, win = G.E.ko ? G.P : G.E;
@@ -19294,8 +19782,9 @@ function showLocalResult() {
   $('resTitle').textContent = draw ? '平局' : who + '胜利'; $('resTitle').style.color = draw ? '#e8ecf4' : G.E.ko ? '#ffe9a8' : '#8fd8ff';
   $('resLine').textContent = draw ? '双方同时倒下。再来一局。' : who + ' · ' + CHAR[win.who].name;
   $('resStats').textContent = '用时 ' + sec + ' 秒 · 一号造成伤害 ' + Math.round(s.dealt) + ' · 二号造成伤害 ' + Math.round(s.taken);
+  renderResultBoard(true);
   $('rules').hidden = true; $('nextLv').hidden = true; $('again').textContent = '再战一局'; $('back').textContent = '重新选角';
-  const advice = $('resAdvice'); if (advice) { advice.hidden = true; advice.textContent = ''; }
+  const advice = $('resAdvice'); if (advice) { advice.hidden = true; advice.textContent = ''; advice.classList.remove('win'); }
   GojoArt.showVictory(!draw ? win.who : '');
   result.hidden = false; $('again').focus();
 }
@@ -19324,13 +19813,31 @@ function showResult() {
     parts.push(last ? '全部关卡通关' : `「${LEVELS[G.lv + 1].title}」已解锁`);
     $('resTitle').textContent = last ? '全部通关' : '通关';
   }
+  if (G.mode === 'challenge' && G.chal) {
+    if (win) {
+      const mastered = G.chalMastered || challengeMasteryMet();
+      const prog = loadChalProg(), prev = prog[G.pick] || {};
+      prog[G.pick] = { clear:true, master:!!(prev.master || mastered), best:prev.best ? Math.min(prev.best, sec) : sec };
+      saveChalProg(prog);
+      unlock('chal1');
+      if (Object.keys(CHALLENGES).every(k => prog[k]?.clear)) unlock('chalAll');
+      $('resTitle').textContent = mastered ? '特级精通' : '挑战通关';
+      $('resTitle').style.color = mastered ? '#ffe28a' : '#bfe0ff';
+      $('resLine').textContent = `${CHAR[G.pick].name} · ${G.chal.title} — ${mastered ? '★ 达成专属精通条件，获得特级金印！' : '已击败宿敌（达成精通条件可升级金印）'}`;
+      parts.unshift(mastered ? `★ 精通：${G.chal.goal}` : `☆ 精通未达：${G.chal.goal}`);
+    } else {
+      $('resTitle').textContent = '挑战未通过';
+      $('resLine').textContent = `${CHAR[G.pick].name} · ${G.chal.title} — 再接再厉`;
+    }
+  }
   $('rules').hidden = true; $('nextLv').disabled = false;
   if (G.mode === 'cull') {
-    const C = G.cull;
+    const C = G.cull, boss = C.round % 3 === 0;
     if (win) {
-      C.phase='ready';C.pts += 5; C.round++; C.hp = Math.min(G.P.maxHp, G.P.hp + G.P.maxHp * (.3 + .25 * (C.rules.heal || 0)));
+      const gain = boss ? 10 : 5;
+      C.phase='ready';C.pts += gain; C.round++; C.hp = Math.min(G.P.maxHp, G.P.hp + G.P.maxHp * (.3 + (boss ? .15 : 0) + .25 * (C.rules.heal || 0)));
       try { localStorage.setItem(CULL_KEY, String(Math.max(cullBest(), C.pts))); } catch (e) {}
-      $('resTitle').textContent = '得分 +5'; $('resLine').textContent = `击败了${CHAR[G.E.who].name}。下一战体力会回复一部分。`;
+      $('resTitle').textContent = boss ? '首领击破 +10' : '得分 +5'; $('resLine').textContent = boss ? `击败了结界首领 ${CHAR[G.E.who].name}！获得双倍点数与额外回复。` : `击败了${CHAR[G.E.who].name}。下一战体力会回复一部分。`;
       parts.unshift(`总得分 ${C.pts}`);
       if (C.pts >= C.nextRule) {
         C.nextRule += 10; C.phase='choice';
@@ -19345,10 +19852,10 @@ function showResult() {
     }
     const rl = Object.entries(C.rules).map(([k, n]) => CULL_RULES[k].name + (n > 1 ? `×${n}` : '')).join('、'); if (rl) parts.push(`已加规则：${rl}`);
   }
-  $('nextLv').hidden = !((story && win) || (G.mode === 'cull' && win));
-  $('nextLv').textContent = G.lv + 1 < LEVELS.length ? '下一关' : '关卡列表';
-  $('again').textContent = story ? (win ? '再打一次' : '重新挑战') : '再来一局';
-  $('back').textContent = story ? '返回关卡' : '换角色';
+  $('nextLv').hidden = !((story && win) || (G.mode === 'cull' && win) || (G.mode === 'challenge' && win));
+  $('nextLv').textContent = G.mode === 'challenge' ? '下一位挑战' : G.lv + 1 < LEVELS.length ? '下一关' : '关卡列表';
+  $('again').textContent = story ? (win ? '再打一次' : '重新挑战') : G.mode === 'challenge' ? (win ? '重刷本挑战' : '再战一次') : '再来一局';
+  $('back').textContent = story ? '返回关卡' : G.mode === 'challenge' ? '返回选角' : '换角色';
   if (G.mode === 'cull') { $('nextLv').textContent = '下一战'; $('again').textContent = win ? '放弃，重新开始' : '重新开始'; $('back').textContent = '返回菜单'; }
   if (win && G.P.vow && G.P.vow !== 'none' && !G.P.vowBroken) unlock('vowWin');
   if (G.mode === 'cull' && win && G.cull.round - 1 >= 5) unlock('cull5');
@@ -19356,9 +19863,12 @@ function showResult() {
   if (G.newAch && G.newAch.length) parts.push(`解锁成就：${G.newAch.join('、')}`);
   $('resStats').textContent = (story && win && G.starLine ? G.starLine + '\n' : '') + parts.join(' · ');
   $('resStats').style.whiteSpace = 'pre-line';
-  const advice = !win && G.mode !== 'local' && G.mode !== 'train' && !G.lesson ? defeatAdvice() : '';
-  $('resAdvice').textContent = advice ? '下一局试试：' + advice : '';
-  $('resAdvice').hidden = !advice;
+  renderResultBoard(false);
+  const advEl = $('resAdvice');
+  if (G.mode !== 'local' && G.mode !== 'train' && !G.lesson) {
+    if (win) { advEl.textContent = winSummary(s); advEl.classList.add('win'); advEl.hidden = false; }
+    else { const advice = defeatAdvice(); advEl.textContent = advice ? '下一局试试：' + advice : ''; advEl.classList.remove('win'); advEl.hidden = !advice; }
+  } else { advEl.textContent = ''; advEl.classList.remove('win'); advEl.hidden = true; }
   result.hidden = false;
   $('again').focus();
 }
@@ -19395,8 +19905,12 @@ function fillMoves() {
   if (P.who === 'dabura' && !holeStage()) add('O','逆转 · 黑洞 · 85 咒力，正能量反转奇点吸聚并塌缩（长按 K 30 咒力可发三连杀意光矛）');
   if (P.who !== 'mahoraga' && P.who !== 'toji') add('黑闪', '出拳后拳头上出现红圈时，只按一次 J（命中前一瞬间），伤害 ×2.5；乱按不算。');
   add('S / Shift', P.who === 'sukuna' || P.who === 'mahoraga' || P.who === 'toji' ? '防御 / 冲刺' : '防御（敌方领域里按住是简易领域）/ 冲刺');
+  add('见切 / 破招', '受击前 0.17s 按 S 触发「见切」（大幅减伤、免削防、回气并弹反近战）；打断对手起手触发「破招」（延长硬直并回气）。');
+  add('受身', '连挨 3 下或浮空受击时，按 Shift / 跳可主动翻身脱身（可配合 A/D 选方向，冷却 4.5 秒）；连挨 6 下自动受身，贴墙自动向场内脱困。');
   const ps = P.who === 'sukuna' && inYorozuDuel() ? ['十种影法术', '本关只用玉犬、圆鹿、贯牛与魔虚罗。法阵满 4 格后按 I 召唤一次魔虚罗；圆鹿回复并中和控制液态金属的咒力。格数与伤害是游戏设定。'] : PASSIVE[P.who]; if (ps) add(ps[0], ps[1]);
   if (G.mode === 'local') add('', '一号：WASD / Shift / J K L U I。二号：方向键 / Enter / 数字 1 2 3 4 5（或小键盘）。领域对撞时一号连按 J，二号连按 1。', 'tip');
+  if (G.E && G.E.ai && AI_STYLE[G.E.who]) add('对手风格', `${CHAR[G.E.who].name} · ${AI_STYLE[G.E.who].tag}`);
+  if (G.mode === 'challenge' && G.chal) add('', `角色挑战 · ${G.chal.title}：${G.chal.rule} 精通条件：${G.chal.goal}`, 'tip');
   if (G.mode === 'story' && LEVELS[G.lv]) add('', `本关：${LEVELS[G.lv].rule}`, 'tip');
 }
 const pauseBackground=[];
@@ -19420,6 +19934,7 @@ function pauseGame(reason='') {
   if(G.state!=='fight'&&!(G.state==='ending'&&G.scene))return;
   G.pauseFrom=G.state;G.pauseStart=performance.now();G.pauseCause=reason;G.state='paused';markPausedCharge();clearGameInput();stopAudio();
   paused.hidden=false;fillMoves();$('trainPanel').hidden=G.mode!=='train';$('pauseTitle').textContent=G.mode==='train'?'训练设置':'暂停';$('quit').textContent=G.mode==='story'?'返回关卡':'返回选角';
+  $('restartFight').hidden=G.mode==='cull'||G.mode==='train';
   $('cullPauseNote').hidden=G.mode!=='cull';
   const charge=[G.P,G.E].some(f=>f.act?.pauseHold),note=$('pauseReason');note.hidden=!reason&&!charge;
   note.textContent=(reason?reason+'，已自动暂停。点击「继续」后再战。':'')+(charge?' 蓄力已暂存；继续后重新按住原技能键蓄力，松开释放。':'');
@@ -19444,7 +19959,30 @@ function pauseFocus(e) {
 }
 
 $('start').addEventListener('click', () => { if (G.mode === 'story') showStory(); else if (G.mode === 'cull') beginCullRun(); else startGame(); });
+$('randPick').addEventListener('click', () => {
+  const keys = Object.keys(CHAR);
+  if (G.mode === 'challenge') {
+    const prog = loadChalProg();
+    const pending = keys.filter(k => !prog[k]?.clear), unmastered = keys.filter(k => !prog[k]?.master);
+    const pool = pending.length ? pending : unmastered.length ? unmastered : keys;
+    const alt = pool.length > 1 ? pool.filter(k => k !== G.pick) : pool;
+    G.pick = alt[Math.floor(Math.random() * alt.length)];
+  } else {
+    const alt = keys.filter(k => k !== G.pick);
+    G.pick = alt[Math.floor(Math.random() * alt.length)];
+    if (G.mode === 'duel' || G.mode === 'train' || G.mode === 'local') {
+      const oppPool = G.mode === 'local' ? keys : keys.filter(k => k !== G.pick);
+      G.opp = oppPool[Math.floor(Math.random() * oppPool.length)];
+    }
+  }
+  syncTrain(); saveMenuChoice();
+});
 $('again').addEventListener('click', () => { if (G.mode === 'cull') beginCullRun(); else startGame(); });
+$('restartFight').addEventListener('click', () => {
+  if (G.mode === 'cull' || G.mode === 'train') return;
+  setPauseIsolation(false); paused.hidden = true; G.pauseStart = null; G.pauseFrom = null; G.pauseCause = '';
+  startGame();
+});
 $('cullContinue').addEventListener('click',continueCullRun);
 $('cullRestart').addEventListener('close', () => {
   if($('cullRestart').returnValue==='restart'){cullNew();cullStart();}
@@ -19703,6 +20241,7 @@ let last=performance.now(),lastDraw=-Infinity,lastDrawState='';
 function frame(now) {
   const dt=Math.min(.033,(now-last)/1000);
   last=now;
+  pollGamepads();
   if(room.open){requestAnimationFrame(frame);return;}
   const active=G.state==='fight'||G.state==='ending';
   if(active)update(dt);
